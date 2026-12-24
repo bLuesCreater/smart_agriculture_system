@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data type="font" name="FontSize16Cn">
+    <family>Unifont</family>
+    <size>16</size>
+    <sizeUnits>0</sizeUnits>
+    <ascent>19</ascent>
+    <descent>3</descent>
+    <style>Regular</style>
+    <widthType>proportional</widthType>
+    <antialiasing>false</antialiasing>
+    <foreground>ff000000</foreground>
+    <background>ffffffff</background>
+    <multiplicityWidth>1</multiplicityWidth>
+    <multiplicityHeight>1</multiplicityHeight>
+    <string>初始化失败成功</string>
+    <converted>/mnt/ERAZER/Project/smart_agriculture_system/software/gateway/User/Components/oled/font/size16/FontSize16Cn.c</converted>
+    <chars>
+        <char character="初" code="521d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAc0lEQVQ4jaWSUQ7AQAREZ2Tvf+XpTzUqsmW7XwiPHShJAEAStzl65oYkkBwDVnTyBDug5xJAOXeE5e9Ff1VdJ1pYdE6EtO+UJiAKNtmGecGj6lSDXDC9Bzu5vhegCu5uoAX4PUG3+xZQnW8VLwFVZ99Ojl9mSUoV8wHuHAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="始" code="59cb">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAeklEQVQ4jb2QQRLAIAgDieP/v5weWpy0AuqlXFSEJQQkaU8AMHm+IvtrYfVB/AOoVusApmIz2/aikRwJvWcNJE2H9pV0PSNwCfBp0ToOXZqYeeH5rnK+90z+BKikRioU2rSogmQxAN6cSS4BOvkUgrsnl700cWfnysQLvEZiFOVxWMoAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="化" code="5316">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZklEQVQ4jcVSQQ7AMAgCs/9/mZ2amKaK3WXcWgGxlpKEBJLIV/t5R5SVIT4ZkDwbuLgnzlWCU4PIxVvxOEE3WjgCgH6NndiNBQDRid1GgOINpuLSYCJe4/3zlTMeR5DUbsMaLJMKL16DNCDFr5ahAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="失" code="5931">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jbWTQQoAIQwDp9L/fzl7EkrVugr2qElsQjRJYjFmRnENQMuE02l7yGMBzwfZxsxWzMUjMAf2O8Q/wFLglgxgwDVbEl69flykGXlXrjdFiqvvthgEZr4rkeEzrUJbiXgndlA1UaRjP6PZPh+3kJ14AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="败" code="8d25">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAdElEQVQ4ja2SSxKAIAxDacf7XzkuHLTG9LMwOyB9DQUDgNXIzFZmO7aBNeA+AC5QwEweF6qwiv9KUClLBKAGqO6851zExm4eKWD6CilgqhYQr6Fm8k8Cpqp19h/uBNXUq7PPFdgYOyuIs0l1Lhtce7NidX4C4/xTH0w+VCoAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="成" code="6210">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAdklEQVQ4jb2TUQ6AIAxDN8L9r1y/ig2ugsbYHwLNXtYBCQCxUGYGgLGq2qpYRchrACGqrm3eqfIBnICKrsXOexzhE4DG6c6I8JFUdgaroVJbEfT+54H+N8T5KbOjC8Bld+eNJsnVp+F++y9UxXOUAbh7ps7TswNg20whbIMwBwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="功" code="529f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZUlEQVQ4jcWSSw4AIQhDqfH+V+6sTAz/RM2wRHhCKUhSigAgUdmomqs4BkwA4WNjO8Gugd61A58ZfRVl4P9FfA/ITHRlAnOFXeGOD4yR9LkqyFgFJFs/GkA0amQenXdF9EYn6eY/65FBE6fuEPYAAAAASUVORK5CYII=</picture>
+        </char>
+    </chars>
+</data>

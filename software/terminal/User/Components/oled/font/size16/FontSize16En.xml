@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data type="font" name="FontSize16En">
+    <family>Unifont</family>
+    <size>16</size>
+    <sizeUnits>0</sizeUnits>
+    <ascent>19</ascent>
+    <descent>3</descent>
+    <style>Regular</style>
+    <widthType>proportional</widthType>
+    <antialiasing>false</antialiasing>
+    <foreground>ff000000</foreground>
+    <background>ffffffff</background>
+    <multiplicityWidth>1</multiplicityWidth>
+    <multiplicityHeight>1</multiplicityHeight>
+    <string>\x0000\x0001\x0002\x0003\x0004\x0005\x0006\x0007\x0008\x0009\x000a\x000b\x000c\x000d\x000e\x000f\x0010\x0011\x0012\x0013\x0014\x0015\x0016\x0017\x0018\x0019\x001a\x001b\x001c\x001d\x001e\x001f !"#$%&amp;'()*+,-./0123456789:;&lt;=>?\x0040ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~\x007f</string>
+    <converted>/mnt/ERAZER/Project/smart_agriculture_system/software/gateway/User/Components/oled/font/size16/FontSize16En.c</converted>
+    <chars>
+        <char character="\x0000" code="0000">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAX0lEQVQ4je2SMQ6AMAwD7f7/z8dAg9pIiBIYGPBiJYpObhpJAqDqAO6NkmwLkDuxypEktScA27u/liSIE/2iN9btbGBF8YJjJznRiqadjNT4tnEo1znJfyefT5IP7q5vGlZy8l2JVwkAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x0001" code="0001">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jd2SUQrAIAxDk+H9r/z2MStdJwzcPsYCklrTGERJAmCVAdwbS7AtQO6Oqz6SpO2Jge2DX01ie6x8U93PzloUNU08Wq0zoteycGZWUdMA2vIwcBLNELpLkjyYBXfp/v5PvpFkOC7yDqUIiPP46oLYAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0002" code="0002">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jd2SwQrAIAxDk+H///LbYSql04Nuh7GApNo2hlJJAmCXAVwftmBbgFwVd3UkSccTAdsXv+rEdj+z+81B5dKC7Abog5uh5Up0MhLLorGmfXLERCzMaA0jsZIbV4b89z35hpO8gat8AsGpiPZMB1z/AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0003" code="0003">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaklEQVQ4jd2SQQ6AIAwEd43///J4kBqtSkLlZBOyhabbCSBJAFQVwO2gFLYFyM2x6iNJWr4Y2N51Gonty4opeX8jaLpGkmnCvEcZteNO8uSnhqife7okOXIzME7yZizNfJ1q/Jkk/8BR3QCuO3oSu4VmfgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0004" code="0004">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaklEQVQ4jd2SQQrAIAwEd8X/f3l6qJFQLLRpD6ULEtFkGERJAqBaATwOSrEtQB7EKkeS1J4AbO/1DZMOTGIkoHG+6sm9lkQezKoZttpHWr6MdTXR27Py3cTMqUm8w0r/aPKzf/Ixk0ks1g2fUn31QF06xgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0005" code="0005">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZ0lEQVQ4jd2SUQrAIAxDE9n9r5x9zEIXJtPOrxWkoWj6qgKAJKmaJYm9UAqSkAR2x6oPAKB9MSB55W0kJG8rd3nSvucIMUMTF+m65WLu4gQj01eSGHV0eIrEzd10/+tU488k/gNX8wkdHHQYInokkAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0006" code="0006">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbUlEQVQ4jd2RQRKAIAwDE8f/f3k9CExFxbHqxV4CYUiXIkkAZBXAxUiVbQFySczmSJKmJwG2V32VxHZLjp1at3DWe3NdxDCg6dETql91SDIKiCRTJLmaTSWM+w3J2YWeLgZ98zuZ+jPJbto3dQFAnX/+gRoCyQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0007" code="0007">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaUlEQVQ4jd2SQQrAIAwEd8X/f3l6qJEUhNLUQ2lAElYzWYKSBEA1A3gIpbAtQB7EKkeS1N4AbJ95h5MOTKJO4mVK1mMH2QmgHo9zc9R3DuO+5ebVpDirCH2LEwM82ckK9LN/8jEnk1jMB4SDjOhFubiyAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0008" code="0008">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZ0lEQVQ4jd2SSw6AIAxEZwz3v/JzIRjQkpDqwtjNJFN4HT6SBEBWAVyNVNkWIFdiliNJ2p4AbB/6RpLSAxq51azX/PBOmtlvBG7+tYbXWUkSDllJMkwNvBItis4+S/fDf/KxJCcxqTthnJHZrlRVQgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0009" code="0009">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAQCAYAAADXnxW3AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWP4////fyYGBgYG6hAAOdkEGw0fUR4AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x000a" code="000a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAQCAYAAADXnxW3AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWP4////fyYGBgYG6hAAOdkEGw0fUR4AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x000b" code="000b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAY0lEQVQ4jd2RwQrAIAxDE///n98Os6B1B6nbZQGJin2NVJIAqDqA+0VJtgXInVjlSJLaCcD27a8mCerSxV5WftNycRagaDTu4zwlqWhJAkxf2IE/JgnQbrpvplPRn5OMo634BTjZefApW4ODAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x000c" code="000c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAQCAYAAADXnxW3AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWP4////fyYGBgYG6hAAOdkEGw0fUR4AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x000d" code="000d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAQCAYAAADXnxW3AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWP4////fyYGBgYG6hAAOdkEGw0fUR4AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x000e" code="000e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jc2SUQrAIAxDE9n9r5x9zBQnTqTuw0AptPqIQQCQJGW7JLEOUiIJSWAlZjkAgLIDIPn0P5xcLcBky7t23p9/ZeLByPLoYqvIxCDXinyu9FZdK6B4rlP9yqPfTTPZ0Tn/5DAnQUz2G7Tvit/LIliKAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x000f" code="000f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaElEQVQ4jd2SUQqAMAxDE/H+V35+uA6dc0r1QyyMQjpeQ6gkAZDtAC5CqmwLkAsxy5EkTU8Attf+hpN5CwhyFHDQQo//u0xCGFk/m9dMAhTvTl1m0m4eOal30sujp7ezH97Jx5xUYrIvI7yF4D4Pt/QAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x0010" code="0010">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZklEQVQ4jd2SUQ6AIAxDW+5/5+cHzkw0guiHsQkpLF3XLEgSALMM4LUwBdsC5NVx1keSVJ4Y2K78ahLb22kn5XfWBJcsBOqimuaM0MR9l2QU3SQj6CaJKWe1qyR//SffSHLY9k1eAHZrdwV0b49tAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0011" code="0011">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZUlEQVQ4jd2SQQrAIAwEd/3/n6cHNUiwB9MeSgMSWHUyiJIEQLUDeASlsi1AHsQqR5LUngBs9/6aie1YedIu25qo68TGBGfDeSnnR29yB21Z96TCHmAFrdOyfj7353/yHZMgFvsF4Cp77xAUb8sAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x0012" code="0012">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaUlEQVQ4jd2S0QqAIBAEd/3/f54e1MOOgrp6iAQ5XGVuFCUJgGoF8AhKw7YAeRCrHElSewKw3etrJrZj5k5rdrQOE3Wd2JjgM8O8d/tNVsA0afkKVwE7e4AVtB6aee48sz//k++YBLFYN62ofvWB7ndHAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0013" code="0013">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbUlEQVQ4jd2SQQ6AIAwEd/n/n8cD0CCiidWDsQnZtCXbKUGSAMgqgFshFbYFyM0x6yNJKk8MbFd9jcR2nHnSWFvlQaKKE41ufEY49269SScZB0pSmVe4CiAod/QAo9FIdri8yP/6T75DEo5J3QCorYH1JIaxgQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0014" code="0014">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaklEQVQ4jd2SQQrAIAwEd/3/n6cHjVhrEW0PpQEJZHEcJJIEwG4HcBlslW0BciHuciRJ6QnAdu6vmdiup3+pn50MWhNlnRoEeGQYF9ts6U96cADTSHcGiqr2AKPgTr01+vOefMfksoGL/QDUsXv1206ElQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0015" code="0015">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaElEQVQ4jd2SQQ7AIAgEd/3/n6eHiiHEJtV6KhcUyDCJShIAuxnAvbAVtgXInbjLkSS1LwDbdz5mEsRMj/ObXhtKaSDugOqS2hsmKxGAvHiYPG2stTw3NalWWXkGOv86u/Fnk/rhVvMFW/t//EkXek8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x0016" code="0016">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jd2SQQ6AIBADW+L/vzweYBUBE0UPxl6abLpDSVaSAJh1AJfBlGwLkAtxliNJSk8AtrO/2sT2Ti7evVjND3lJKNfpFoHNa0g3j7/UgRY0AocApXq5DZwpwOHLiHxVf7+TbzRpL/Kur0Gbiusc71lTAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0017" code="0017">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaUlEQVQ4jd2S2wqAMAxDT2T//8vxwbWMoiDVBzEw0gsNIQzAtt1l29YctCAJ22gqdnUA2J4ISDr4DSfDdioG6uysDyeZybqodutBrWHJRFK+K8R+vQEYUdzJpTqJ/hUnP/snH3OSik3eAZeThvireEDfAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x0018" code="0018">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaklEQVQ4jd2SwQ6AMAhD28X//+V6EAzBsUTUi1wKyygvbAAgSeqqJNEOWkESkkBz7PoAAMYTA5KHvkpC8nSu6guB6eZJpPGFrfLYU+4kk3jTjGjki7FhNqAk8QmVYRXfvE4n/kySf+Bd3QHrtXz7woTsdAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0019" code="0019">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaklEQVQ4jd2SQQrAIAwEd4v///L0oIKNldK0h1JBIjHZHUIkCYBsBHBLpI5tAXJTzOpIkrYnArZrfJXE9nRHt+g+vksfjirSEhuYBHv9YSZnJL14NEuRrP56rkSSq8ZI8uc9+QZJ3M67cQeRXH//4Dk03wAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x001a" code="001a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAa0lEQVQ4jd2S0QqAIBRDt/D/f/n0kMYSIrMeIkF2mXPbw5UkAGYRwJWYOrYFyNVx1keStDwxsL3hq01s7zdTDoknmtKG0TYZ2uaS5IhZ6prRkmR7uGqSBpJkgPyYTfp2ve7ve/KNJv0G3sUV7luJ9d9QtSgAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x001b" code="001b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAcElEQVQ4jd2SQQrEMAwDR0v//+XpYZvgggsl28NSQRARRlZEAFRdZdUcwhKSoJLDcdUHgM8vBkm+/ESSTZ2OA8O06p029ADWoRr1jgalkyTzzA3l3uHUSZekS3CVJKrtO5s+6vbTLK/6J3+WZDou8g71/4XmsbsFeQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x001c" code="001c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAZUlEQVQ4jc2SwQqAMAxDE9n///Lz4CpTGZXqYbkE0pE9ukkSAFUHcA9Ksi1A7o3VHknS9qXA9uF/kLSxIJpDMRvz+/nHTiK8I2ekl9fJSGYXpCRvqFqKOtnHlKSqdf7JYiRnY9F3i0OI2awjmeEAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x001d" code="001d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAa0lEQVQ4jd2SQQrAIBADE+n/vzw96AralYLtodRLMLuMIShJAOwqgJuxdWwLkBtxlyNJKk8Atqu+keSYAUFXpS+98C+dhDlD75KmndjurwPDPUtdsuEMBjos2xs6yRZXfcTsh//kY0k6cVNPu5KG5gcKbBUAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="\x001e" code="001e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAb0lEQVQ4jc2SUQrAIAxDX8buf+XsQzvq5thwfliQQmifwQhg2x7ttq0qDJUkbKNKHOUAsP0BSCp9hpM9A4JMIX/Sb28SYjOQtKdq0nlzcoXFBVte7A2GFq56s9108oKk8/ScwKR01vkniznJSYz0A0BYjd8D99ZsAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x001f" code="001f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaElEQVQ4jeWSQQqAMAwEd4v///J4sClFo0IUPFgoKUk6DCGSBEA1ArgnSse2ALkTqxxJUnsCsL3F102CnL3jZiZLDOdK+awe+duZAKnFbNKyYgYKWGZy2JNoHA3Tx731H/bke5NBLMYVPGJ6844cFYAAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character=" " code="0020">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAGElEQVQokWP8////fwY8gAmf5KiC4aYAAFFSBBwayPQbAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="!" code="0021">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAJ0lEQVQokWP8////fwY8gAmfJI0UMDIyDrgb6KAAPeRpEA4ErUAHAJ3rChwU1aUsAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="&quot;" code="0022">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAJ0lEQVQokWP8////fwY8gAmfJIoCRkZGFAkYn3gTyFbASD1fjHAFAHOdCB0tkrBfAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="#" code="0023">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARUlEQVQokbWRWwoAIAgEm+j+V54+IuhBEUh+LSizuqKaLpVvzQ8DwKbjFuWEngg9CnXSTxaortheatthRAJpTD9+JuFvVnV2IROoCyMVAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="$" code="0024">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAV0lEQVQokbWSMQ4AIAgDhfD/L9epBqRRF5mwnmlFDQDGpfwGfIbMrEGhNtnzTk4RwBLZEz5m4qHgQmVZ9vswM1wyKZuW6WRV7BRYgmeB48jVMqlP8fR2Ew7+Ng/e+qgOAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="%" code="0025">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAVUlEQVQokbWSSwrAMAhEZ0Luf+XX1RQjhaTQuvIzqE80gDY2doKfRLZleykmHgkAAXchueNxU9LSIX69zIyTZBe8p6tdOul4EnTSc7q6bCeVJH/2BRdFZTUjMqP4MwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="&amp;" code="0026">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAUUlEQVQoka2SQQoAIAgE2/D/X95OxmaWBHlSHGYNAkm2onoF/IVMBwCz11NNAV3o/HYTyRkXrZspAguULd3cI6CxxzgFr6+LJssi3OA2fPsFA6aqMh28sH8PAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="'" code="0027">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAJUlEQVQokWP8////fwY8gAmfJFYFjIyMFJpAuQJ0Tw2EG4akAgD7Cwcc92FgvAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="(" code="0028">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOklEQVQokWP8////fwY8gAmfJPkKGBkZcStgZGRkQHYWaVag6ybfkQOp4P///yiBRJ4V6KZgNQE5sABzjBMc0axEjgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character=")" code="0029">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOklEQVQokb2RQQoAIAzDFv//53hWymAg9tow1hbVarQ6cwYAPaBGaPZDuvIwxScAqHuaWdVp2KPqpA3HjBMcvMIEwgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="*" code="002a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQokdWQMQoAMAgDE///53QqBA24dGlGPYMcJQlLagO+gUhmKC18XgAgaYAkcRXSZTrojitd9ubqgDeNn1LufChIB++MH26lJhdJMH1GAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="+" code="002b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAN0lEQVQokWP8////fwYCgImQgiGjiJGRkYbWsWCzApn///9/iCLkQGdkZGRAjwQaBgG2+KaedQD2gxAgmpOjkwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="," code="002c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKElEQVQokWP8////fwY8gAmf5KgCmilgZGRkYGRkxK0AW7yRbgW6KQB/JgofGJuJBQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="-" code="002d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKElEQVQokWP8////fwY8gAmf5AhSwAJjMDIyokjAwo8FXYD6bqCDAgDt5AodHTgh8QAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="." code="002e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKUlEQVQokWP8////fwY8gAmf5KgCmilgZGRkYGRkJM0EFmQOtoglaAIA7/IHIfEKsJYAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="/" code="002f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOklEQVQokWP8////fwY8gAmfJI0VMDIyUmACIyMjA8xzGAqQJUm3Al03aSZg0w1XgEuSeCvwRShBEwCE8xYcD9CZQgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="0" code="0030">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAU0lEQVQokbWROQ7AMAzDLKP//zI7JVDtHFO1imAERwBxSJ7KHwBJIWkNSAoggA+UXo44tNzQDLV0WxtZ79ZG1kxgd/Gsq6vtccOA3DaB3TPXv3gBb0MrIHhr1HsAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="1" code="0031">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokWP8////fwY8gAmfJI0UMDIy4laALomigJGRkQGbh+AKcPl2ILxJsgIWGAM5DGDs////IxSQ7U0A4MMQI6R33SYAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="2" code="0032">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAATElEQVQoka2QQQoAIAgE2/D/X95OG2loEXkKR9wxkGQrqlfwz4DpAcABqZlgdFXvzqG61GJDLs4h5m4RGZwDGXQbjpLxoyRqq/FTxADokSIixAV+SQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="3" code="0033">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQoka2QwQoAMAhC5+j/f7mdhHIgC9apUvAVMjOXqe3EP4ZgA6AJRAuKysrdG4O7NOpQORqDLucMeuJlcBXMto9SwFHEAWvAIh+FnK0XAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="4" code="0034">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokbWQMQ4AMAgCwfj/L9upDanBTmU9AiirqjAoJvjRQNIbFDYDSdxHxQSPwUE7UpVu3E5NAC1eKz99UiufCQtKlBkjUa6P3gAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="5" code="0035">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokbWQMQoAMAwCtfT/X74OpUMhCR1SN1Hw0AAqNKqwpzAlyXYYArtwzEeGiONMzmzftoCuo7IfLoYSMgN9YlgmLhwfg6RK3AAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="6" code="0036">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAP0lEQVQokWP8////fwY8gAmfJHUUsCBzGBkZ4WyY01iQJbG5lwmfJGluQLYfqxvQrYBZS6+A+v//P+mOJNoKAN0EHx+4bPbPAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="7" code="0037">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQElEQVQokWP8////fwY8gAmfJHUUsDAwMDAwMjJilfz//z9EATZ3wjSR5wZGRka4qTTwJrLxNLKCoAL0QCNoAgCdphMd38fZvwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="8" code="0038">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAN0lEQVQokWP8////fwY8gAmfJHUUsMAYjIyMKBIwp7HAJNHdChOjkhv+//8/kG6gkiORBUi2AgAV6SIfDWjOjQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="9" code="0039">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARUlEQVQokWP8////fwY8gAmfJHUUsMAYjIyMKBIwp7HAJNHdChOjkhv+//+P4QYMR2JzA1FWkKcA2dtYAwrZPTgdSbQbACc3HCX+U5fnAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character=":" code="003a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKElEQVQokWP8////fwY8gAmf5KBUwMjIyMDIyEiaCSzIHGxBMkIcCQBIUQomscjOKQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character=";" code="003b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAMklEQVQokWP8////fwY8gAmf5KBUwMjIyMDIyEiaCSzIHGxBQm9HUu4GRkZGDFMIWgEAcwoQIc/S9W8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="&lt;" code="003c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokcXQORIAMAgCQMn//4xVMl7YxpYtQJCkLXe28DcAoAEAu+MaiGEDNUxgChMg+YqNQKFWsqJxZkTyUfIP9Rw56h8cE3yKmAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="=" code="003d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAALUlEQVQokWP8////fwY8gAmf5JBRwMLAwMDAyMiIVfL///8QBfiCYni4gaACAIqdEB7j5rVhAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character=">" code="003e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokb3ROw4AMAgCUPH+d6abqT+61ZWXSBQkaWJchT8BAA1IrihWbCh1mFArWVEDAOw+rqswgSkMsIUB1EOfpz7V6h8c0OFsEAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="?" code="003f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokWP8////fwY8gAmfJHUUsMAYjIyMKBIwp7HAJNHdChMjzg34fIrVBGQrMRSgu4f0cEB3D1YrCDqSMivQAQCjnRwaBNky8QAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\x0040" code="0040">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAATklEQVQoka2RwQoAIAhDt/D/f3mdjKESBHlKNt2TKEm41LqJfwzhDcnzTrRw0XmzX1X0LY0hjW4aIT3q85k1HwCYf1HPbBumaUk94hlyAy30KR6/YeTcAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="A" code="0041">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQklEQVQokbWRQQoAIAzDFvH/X44nQUWmIPa6rB0dqpGoZMMPABDAHgBCDXWC7iL6dtfocnSo4w0psBZ6HfEO8PzNBknJFyTO0BFTAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="B" code="0042">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPElEQVQokb3RMQoAMAhD0fzi/a+cTi622EWa0Qg+ENtWk9WVMwshScBRJC3qIAPI9pTh5vhoGEJ2D32e2AH4HB+FAcUyAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="C" code="0043">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQElEQVQokWP8////fwY8gAmfJHUUsMAYjIyMKBIwp7HAJNHdChMj3w0wE+ngTZwKYN4mLqD+//+PP6CQBUh2JAB9xRke/Ey3IQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="D" code="0044">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokb1RQQ4AIAiC5v+/TKecLWeXjJvIFJSShAKjar4RGACQ3MhoyzKSpNfpCkk+9UOKJkGMaZFcOA5VPfTqYQJCMBkeQW09jwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="E" code="0045">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPUlEQVQokWP8////fwY8gAmfJHUUsDAwMDAwMjJilfz//z9EAYxDQzdgcwfMSjq4gXxHMjAgBRS+CCVoBQCnjxYfVExhjAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="F" code="0046">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOElEQVQokWP8////fwY8gAmfJHUUsDAwMDAwMjJilfz//z9EAYxDQzdgcwfMSjq4gUoK8EUoQRMA1voTG4LdnPQAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="G" code="0047">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARklEQVQoka2RwQoAIAhDW/j/v7xOgxSRMD2pk+2BIMlV1K7EmQNTA8AJQjOJkVW7PoMc3yEz2JSBpAPuQd4xJtuYrRnf3zxkUCMZkhomJAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="H" code="0048">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAMElEQVQokWP8////fwY8gAmfJBUVMDIyYkjAxOjgBhZ0O3EqQA8vOjqSoAJGimMTAPTPCyTW0ukkAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="I" code="0049">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOklEQVQokWP8////fwY8gAmfJHUUsMAYjIyMGJL///9HKIC5lZGRkQHZ3XRw5GBQgDWgYGysAUWyFQA4/BMhI4v/yAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="J" code="004a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARklEQVQokWP8////fwYCgImQAuoqYkHmMDIyYij4//8/qiKYHxgZGRmQ/UNnh1NZETavk2wSCwMDJHyQTUOPcxZcEiRbBwA/pxYelcF1ZAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="K" code="004b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAR0lEQVQoka2RMQ4AIAgDrf//c51IgFYWZeQuUAJIcg21J/hRACAgenYCgBXZRchQhA6L4OA1gxVI2mvKBCfJii7ZDFnC8zcPUDUgHbgrQuwAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="L" code="004c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAALklEQVQokWP8////fwY8gAmfJBUVMDIyDrgbBrsCFhgDW2D9//8fogBfhBK0AgDZxQog7b5NQwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="M" code="004d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQUlEQVQokb2R0QoAIAgDvej/f3k9BYPChCKf1MkGJ5IUSbVMfHgALMLc1SPcxfu6g6QAAghHc3ToPuygfiDJ9TcHVkERIrl7B9QAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="N" code="004e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmfJBUVMDIyYkjAxJjQBch3w////7GaQpovsJlCejigm0JeSCLHHyPFsQkA4pkUHb+Ay3oAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="O" code="004f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOUlEQVQokWP8////fwY8gAmfJHUUsMAYjIyMKBIwp7HAJNHdChOjgyMHgwIWBgZIoOANKGQBkq0AAFIkFh6TA0HDAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="P" code="0050">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokb2RMQ4AIAwCwfT/Xz6nLmpaByMjkHJJDaBCowrfFEKSbG9BosVqpGwLeMVw4mgZrid+FaqHthcmyjYWG38XuMEAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="Q" code="0051">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASklEQVQokb2RMQ4AIAgDqeH/X64TsdaBRe1E4EhKAUlGo9EBd6GsAsA2UKtZgPvX3mfjjyAARxQRllOd7CDqwW2Y3tQlkgty6dIE9XQgJCnQvyEAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="R" code="0052">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQoka2RSQoAIAwDE/H/Xx5PhbqgoOaYlGSgBtBGZRf+OaiSZHsKAq2ORsi2gF8MK46YLNkIM/NME0DXdgeZW44Nfv5mA3FNIxEi3sW7AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="S" code="0053">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAATUlEQVQoka2OQQ4AEAwErfT/X67TiJYQwgm7nY7c3cvm1F34p2BcJIUANSPMrvy9O0CsPCRNHkGSCUqBkNEQe2GFPkoGhxGZnSbJ6xUNrr4oHcRimw8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="T" code="0054">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOUlEQVQokWP8////fwYCgImQAuoqYmFgYGBgZGTEqeD///8QRchuZ2RkZED3C50dPnwUYUsURJkEAAMtEBqw+APtAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="U" code="0055">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANUlEQVQokWP8////fwY8gAmfJBUVMDIyYkjAxOjlhsGugIWBgYHh////GIEFi0MWdAGSrQAA9BMNIAoEGuMAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="V" code="0056">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQklEQVQokWP8////fwYCgImQAhooYmRkxCoJE6eydf///8ewkpGRkQEWOjQIAmQrka0izzqYaejRSZ7DsSUKokwCADtfGRzQEt7iAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="W" code="0057">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmfJBUVMDIyYkjAxOjlBmR70d1D0AQWZN2wQEU2hXg3IEcJMpugCYwUxyYAPhQRIjfjWGoAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="X" code="0058">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQoka2R2woAIAhDXfT/v7yeBqtAhfJJnJx5AUlGEiMTPzYAuATVegSSGwVAaLmSMJU4xU/TX1O+5zz9O7ivU0oCnr+5AH9jIBztj3V2AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="Y" code="0059">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokcWSMQoAMAjEvP7/z+kklCqoQ6mjhqCHArCiVgU8gCSlQ+/3TUCwSTI/fLb4aTstweTgne+PMMdQ9hQt0wZuXRkcyLey9gAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="Z" code="005a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAS0lEQVQoka2Q0QoAIAgDt/D/f3k9RGFlEtFe79QhJQlJSgb/CAYAJEMoqQlRzz701oHk2LoJHm7CCichgkM4wWNJH/Mn1qSPuj5RAdCkHyEXfzUmAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="[" code="005b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANElEQVQokWP8////fwY8gAmfJFEKWNAFGBkZ4ez///9jKoBJUM8NI1kBIyMjPMgxgho99gGRHg0icVmbjgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="\" code="005c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmfJBUVMDIyUmjC////cZoCNwGXItJ8gc0U0sMB3RSsJiArIj+oYZFM0AQAhPMWHHbkvSsAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="]" code="005d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANElEQVQokWP8////fwY8gAmfJFEKWBgYGBgYGRnhAug2MsEEcTmFcjeMEAUYQY1VAb4YBwCHsxAcmlAChAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="^" code="005e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANUlEQVQoke3OsQ0AIAzEwDj772wqpCAgFSVu/4pHNZqyGzcABHAGQKihLijrOKuItyc/uDcAjiEUHdn9eYUAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="_" code="005f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKklEQVQokWP8////fwYCgImQglFFQ1sRCwMDAwMjIyNOBf///4coIpRaACqFCh1dj1A9AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="`" code="0060">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAMElEQVQokWP8////fwY8gAnGYGRkxK/g////WBUxIXOwKUJRAFOEVwFeK0YVUKAAAOpNDRz9blMsAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="a" code="0061">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokWP8////fwY8gAmf5GBRwAJjMDIyokjAPMcCk0T3LUyMCVk1SVagKMBlBQMDud5Eto4F5khkQWQ+I8WxCQChQR0nTIwIaQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="b" code="0062">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQElEQVQokWP8////fwY8gAmfJPEKGBkZaWgFCzIH2SqY51iQJZF9DOMzoeugviOJV4ArsOC++P//P1ZvMlIcmwA5bBodsmuVAAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="c" code="0063">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmf5GBRwAJjMDIyokjAPMcCk0T3LUwMpxUwDQPpTZivWGAOwutNZAGS3QAAx5AZHl0zkGEAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="d" code="0064">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQUlEQVQokbVRQQoAMAjS0f+/7E6BRHRp61ZKalGSMNSZwB2B5COJqCsBwINFgj50civh5I93GAluMtJUjZk919+8J/8XIySG1gkAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="e" code="0065">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmf5GBRwAJjMDIyokjAPMcCk0T3LUyMfCswFOAKUPK9CbOSBWY8Xm9S5AYAOBcZJUe16I8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="f" code="0066">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokWP8////fwY8gAmfJHkKGBkZGRgZGeF8FnRJdCdR7gYWmNHI1jAwMMCtYkHm0MYN9FaALWIJmgAAgisTJXAPGA0AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="g" code="0067">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokcWPOwoAMAhDX4r3v7KdhFDEoR3qlg8mUWYmw61J/G2QBECcBIAPixKddPxeMipz7NAJraH70q5w7q6kR2wVsyUkSOTAMQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="h" code="0068">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANklEQVQokWP8////fwY8gAmfJPEKGBkZaWgFCzIH2SqY51iQJZF9DOMzoeugviPpoICR4tgEAFIBFBt91FclAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="i" code="0069">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokWP8////fwY8gAmfJHkKGBkZKTQB3c0oChgZGfFbgc3HNPAm9RWwwBjI3oOx////j1CAK1IJWgEAK28QI+e9vqwAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="j" code="006a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokWP8////fwY8gAmfJPkKGBkZKTQB2d0YChgZGfFbge5rGnlzIBQg+5uRkRHFqywMDBC/wxShhwMAnVgTITeqfH8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="k" code="006b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokbWRSQoAMAgDHf//5/TqhhRKc83AGESSbIlv5T0A/FbURGUDAIvLfSsTMJUJkDTOTYoJakdWaJwZIZ6/eQAzhx0dlEkOngAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="l" code="006c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOElEQVQokWP8////fwY8gAmfJOkKGBkZGRgZGXErwOYcKrthyCpggTGQQxDG/v//P0IBrkglaAUASaUNI4geSpkAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="m" code="006d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAOElEQVQokWP8////fwYCgImQgsGqiIWBgYGBkZERLvD//384H+ZxFmRJmAZ09mD0HfUUMVItFQAAf24XGPhuYl0AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="n" code="006e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAN0lEQVQokWP8////fwY8gAmf5KBSwMjIyACjYRgGWGAMRkZGBmQfw/hwK3AFx6DxJj7ASHFsAgDI3BEiK+KhawAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="o" code="006f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAN0lEQVQokWP8////fwY8gAmf5GBRwAJjMDIyokjAPMcCk0T3LUxsMPiCOG/+//8fvzeRBUi2AgD+7xYegE5kZgAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="p" code="0070">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARUlEQVQokc2QwQoAIAhDXfj/v7xOkwVlt2ggKQ7cCyQZjUa3/MoAIPSqpFQDIJxYc504fcdLTE/uKgqSi0mh0907kmuGCU9vFiip5KTaAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="q" code="0071">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQokWP8////fwY8gAmf5KBTwMjICMcwPgMDAwMLjIPsW5gkTiuQFQ+UN5EdyQJzFLIgMp8FWZAsNwAAPhoTLoTqrlgAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="r" code="0072">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwY8gAmf5KBSwMjIyACjYRgGWGAMRkZGBmQfw/hwK3AFB043wDQMmnDAF6EETQAA5B8TIUSg4mYAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="s" code="0073">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAATUlEQVQokc2QOxIAEAxErXH/K0f1jEREKxXZnyUzs1ZMr8BfCIODJAdQbgDGtuyuEQg6F0lHjHsDCkjOIVrjuAiZtYvYFWnNfRHn+ZMTCZsoHUWR8i8AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="t" code="0074">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAP0lEQVQokb2QMQoAMAgDveL/v5xOgnWwdLBOitFwQZKsqdUtBwTAgIXX19EHvecBsBrL7xyuAkkGHFReL54pNgApEyXiNABZAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="u" code="0075">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAANElEQVQokWP8////fwY8gAmf5KBSwMjIiCEBExs0jiRZAbKvWBgYGBj+//+PIojMZ6Q4NgFVkw4i+P5cKwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="v" code="0076">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPElEQVQokWP8////fwY8gAmf5KBSwMjIiCEBE6OSFf///0exhpGRkQEWfpRbwQJjIFuDHD3Em4Cuk2gTALbAEyDrk1dHAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="w" code="0077">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAO0lEQVQokWP8////fwYCgImQgkGtiJGREaskTBzDJGwaBq3vCAEWBgYGhv///8N9hc5mYGBgYKRaKgAAwjkRH+go2IcAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="x" code="0078">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAARUlEQVQokWP8////fwY8gAmf5KBSwMjIiCEBEyPOhP///6OYwsjIyAALHhaYILIi5LAj3hcwY9GtY0KWxGYdQSsYKY5NAGXLIBxny9N8AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="y" code="0079">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQUlEQVQokWP8////fwY8gAmf5KBSwMjIiCEBExs0jvz//z+KQ5HZcBNgihgZGRmQo4cF2Ths8UbQDXAT0AMLZhoAA+ITJvtKklUAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="z" code="007a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQokc2PSQ4AIAwCwfj/L+PBJVWxZ7nOkBZKEpKUDP4iVAAgaaGkLrils2RPkFylS4jwEk64CQ4u4QWBMTN+HZPOtE+6NFRvHyEEiqMCAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="{" code="007b">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQUlEQVQokWP8////fwY8gAmfJHkKGBkZGRgZGeF8FnRJdCeRZsX///9RjCfdBLxuwCaJogCb/fR2JFEmwNyA7A4AEz4cJ+hj3+YAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="|" code="007c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAIElEQVQokWP8////fwY8gAmfJFYFjIyMFJowqmDAFAAAVoYEH7H8e3kAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="}" code="007d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQUlEQVQokcWPMQoAIAzEGvH/X46TIBXFTt7acJeiGpe027EGAAGcATXUDao5AJGfqjU8OWRoA7LHD8mcvu7PljUDYjkfIbnDmukAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="~" code="007e">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAkAAAAQCAYAAADESFVDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPElEQVQokeXPMQ4AIQwDQS+6/395qSJxUCAqCtI5nsaoZnNtB84REOBXVm4V1KgLTJJvfoywNnFp3buoAzXmFB+qvHI0AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="\x007f" code="007f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABEAAAAQCAYAAADwMZRfAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAbElEQVQ4jd2SUQqAIBBEZ8L7X/n1kWsGpbT1EQmysqNvh0FJAiBbAVwbqWVbgFyJWY4kaXkCsL3VN5wUoBG1EQ9T+n5k0DsBVOJy/zjOM4ehDzOx3faVLml3Mpo00w1wJ5Mz0M/+ycecNGKyruFwg+jp22pIAAAAAElFTkSuQmCC</picture>
+        </char>
+    </chars>
+</data>

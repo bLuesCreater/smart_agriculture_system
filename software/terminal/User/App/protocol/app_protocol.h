@@ -1,0 +1,42 @@
+/*
+ * common_protocol.h
+ *
+ *  Created on: 2026年12月4日
+ *      Author: blues
+ */
+
+#ifndef __APP_PROTOCOL_H__
+#define __APP_PROTOCOL_H__
+
+#include <components_dht22.h>
+#include <main.h>
+
+
+// JW01-CO2数据帧类型
+typedef struct
+{
+	uint8_t 	ModelAddress; 							///< 模块地址
+	uint8_t 	CO2ConcentrationHighByte; 	///< CO2浓度高字节
+	uint8_t 	CO2ConcentrationLowByte;		///< CO2浓度低字节
+	uint8_t 	FullScaleHighByte; 					///< 满量程高字节
+	uint8_t 	FullScaleLowByte;						///< 满量程低字节
+	uint8_t 	CheckSum; 									///< 校验和
+}
+APP_PROTOCOL_Jw01Co2Raw_t;
+
+// DHT22数据帧类型
+typedef struct
+{
+	uint8_t HumidityHighByte;
+	uint8_t HumidityLowByte;
+	uint8_t TemperatureHighByte;
+	uint8_t TemperatureLowByte;
+	uint8_t Checksum;
+}
+APP_PROTOCOL_Dht22Raw_t;
+
+uint16_t APP_PROTOCOL_Jw01Co2Raw2CO2Concentration(APP_PROTOCOL_Jw01Co2Raw_t * pRaw);
+void APP_PROTOCOL_Dht22Raw2HumidityTemperature(APP_PROTOCOL_Dht22Raw_t * pRaw, COMPONENTS_DHT22_HumidityTemperature_t * HumidityTemperature);
+uint8_t APP_PROTOCOL_GbkRaw2Word(const uint8_t * pRaw, uint16_t * pWord);
+
+#endif /* __APP_PROTOCOL_H__ */

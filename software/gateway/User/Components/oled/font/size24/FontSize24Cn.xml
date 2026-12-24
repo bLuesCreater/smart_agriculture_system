@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data name="FontSize24Cn" type="font">
+    <family>Unifont</family>
+    <size>24</size>
+    <sizeUnits>7274554</sizeUnits>
+    <ascent>28</ascent>
+    <descent>4</descent>
+    <style>Regular</style>
+    <widthType>proportional</widthType>
+    <antialiasing>false</antialiasing>
+    <foreground>ff000000</foreground>
+    <background>ffffffff</background>
+    <multiplicityWidth>1</multiplicityWidth>
+    <multiplicityHeight>1</multiplicityHeight>
+    <string>世你好界</string>
+    <converted></converted>
+    <chars>
+        <char character="世" code="4e16">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAaElEQVRIie2VUQrAIAxDE/H+V86+BNkUnXargu9TqiGktZQkNCAJALiX1s5zQumxdNGCh4A1R8BfgACabTqKpO8dxJ7hMR00a46Av0B8Uzzyy67hoGMnVdk/ZL8MZvZyntn/DmY6psQFdekjMUXLeYEAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="你" code="4f60">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAoUlEQVRIidVV0Q7EIAxqjf//y9zTJayzk6p3yXhsWRA2nAOADeDuZmYW19k8Q5NYG3i/QI+Db8azecZjALgL8PIEUoEdYXbXs4UyV3glB2pszHsUmJUq7ke8zsRf4NKDeAIA219TU+8Wd390mu2PNzmKtBMxmOUJSA6qV3RZoAp+H0cFRnFvFU3B//8HjNWT83NlB7PCRSxHpIqUBdi+UtIPAa9SO752VMIAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="好" code="597d">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAqklEQVRIic1Wyw7AIAgrxv//5e5kgg4cKIf1uAF9jJAJSUJBRAAAy+Nj9GzDELCDFteyBFmkHeyis9yVOfCiK49odSgAPtclEotXc+UgslFdM69qIgN0vYX/rOnOjfeO5I8cWDlH7lbXhVbzLSYHlpLbq9r1kOpTDThrWhXPi0ArJ1niZCLQEYlIiZM2BnvDbkleEY1Yqj50y25ONrrjUxElkfW3JTM80voAJgxUONvJOZ0AAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="界" code="754c">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAjklEQVRIie1VWw6AIAxzZve/cv3CwKQwJmhi7OeAbt0LAYBtIdQaRCRExOLcQ2wDuChIsBElZczOsFzBeyli0keb4C9yFx+sQW3k8/yzWrgdWFLPecuZK0UATpLR5VsosFH1VKQ7LTUaXc8M1lmhIPL35G9qwerMD63GRYs8K3XdLrqr8PlJnt1V7nUdxQF1K0ZGHc4cLQAAAABJRU5ErkJggg==</picture>
+        </char>
+    </chars>
+</data>

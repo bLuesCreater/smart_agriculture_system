@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data name="FontSize8Cn" type="font">
+    <family>Unifont</family>
+    <size>8</size>
+    <sizeUnits>0</sizeUnits>
+    <ascent>10</ascent>
+    <descent>2</descent>
+    <style>Regular</style>
+    <widthType>proportional</widthType>
+    <antialiasing>false</antialiasing>
+    <foreground>ff000000</foreground>
+    <background>ffffffff</background>
+    <multiplicityWidth>1</multiplicityWidth>
+    <multiplicityHeight>1</multiplicityHeight>
+    <string>温度湿</string>
+    <converted>/run/media/blues/0918910300BB6F5E/Project/STM32CubeIDE/yueqian/terminal-template-2612091554/User/Components/oled/font/size8/FontSize8Cn.c</converted>
+    <chars>
+        <char character="温" code="6e29">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAPklEQVQYlXWNSxKAUAjDGsb7XzmucBB92RX6QRWIGiATNZWFGvXRV6eb3VJ/x5eh0ydTzcec+jQcJ6bYM0BuS8ccEQsc0akAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="度" code="5ea6">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQklEQVQYlX2OQQ7AMAjDnGr//7J7WdfCtOWChCNDVLmTBIBjxXWCXgQY/ETdhaXt82Xo58YXeApJUMvnxQgUohbbBLxnHQlFOW/zAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="湿" code="6e7f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAP0lEQVQYlX2PQQ4AIAjDNuL/v1wPBmMQ3YWwQAcGsK1OgEY1Urnk5aOOAijO6U6R2FeNnVUo2V+EerB/b0rSBD0WKf4zEH8iAAAAAElFTkSuQmCC</picture>
+        </char>
+    </chars>
+</data>

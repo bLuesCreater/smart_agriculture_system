@@ -1,0 +1,36 @@
+# ===== Eclipse / STM32CubeIDE 工作空间元数据（绝对不能提交）=====
+.metadata/
+**/.metadata/
+
+# ===== 编译产物与中间文件 =====
+Debug/
+Release/
+**/Debug/
+**/Release/
+*.o
+*.d
+*.su
+*.map
+*.list
+*.elf
+*.crf
+*.dep
+
+# ===== 立创EDA 自动备份副本（git 本身就是版本管理）=====
+*_backup/
+
+# ===== IAR / Keil 用户级配置 =====
+*.uvguix.*
+*.scvd
+JLinkLog.txt
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===== 临时文件 =====
+*.log
+Untitled.xml
