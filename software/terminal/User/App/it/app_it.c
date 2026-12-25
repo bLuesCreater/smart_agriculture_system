@@ -5,15 +5,18 @@
  *      Author: blues
  */
 
-#include <app_it.h>
-#include <bsp_debug.h>
-#include <bsp_sw.h>
-#include <components_jw01_co2.h>
-#include <components_oled.h>
-#include <string.h>
+#include "app_it.h"
+
+#include "components_jw01_co2.h"
+#include "components_oled.h"
+
+#include "bsp_debug.h"
+#include "bsp_sw.h"
+#include "bsp_lora.h"
 
 #include "i2c.h"
 
+#include <string.h>
 
 /**
   * @brief  EXTI 线路检测回调函数。
@@ -49,6 +52,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		{
 			BSP_SW_Release_Callback(BSP_SW_ID_2);
 		}
+	}
+	// LORA_DIO1触发
+	else if(GPIO_Pin == LORA_DIO1_Pin)
+	{
+		BSP_LORA_EXTI_Callback(GPIO_Pin);
 	}
 	else
 	{

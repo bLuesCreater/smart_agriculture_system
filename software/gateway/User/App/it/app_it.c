@@ -21,7 +21,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 	if(GPIO_Pin == LORA_DIO1_Pin)
 	{
-
+		BSP_LORA_EXTI_Callback(GPIO_Pin);
 	}
 }
 

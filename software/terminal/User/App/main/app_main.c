@@ -5,22 +5,28 @@
  *      Author: blues
  */
 
-#include <app_main.h>
-#include <bsp_beep.h>
-#include <bsp_debug.h>
-#include <bsp_delay.h>
-#include <bsp_dma.h>
-#include <bsp_led.h>
-#include <bsp_light_sensor.h>
-#include <bsp_sw.h>
-#include <components_dht22.h>
-#include <components_jw01_co2.h>
-#include <components_oled.h>
-#include <components_soil.h>
+#include "app_main.h"
+#include "app_demo.h"
+
+#include "components_dht22.h"
+#include "components_jw01_co2.h"
+#include "components_oled.h"
+#include "components_soil.h"
+
+#include "bsp_beep.h"
+#include "bsp_debug.h"
+#include "bsp_delay.h"
+#include "bsp_dma.h"
+#include "bsp_led.h"
+#include "bsp_light_sensor.h"
+#include "bsp_sw.h"
+#include "bsp_lora.h"
+
+#include "tim.h"
+
 #include <stdio.h>
 #include <string.h>
 
-#include "tim.h"
 
 
 void APP_MAIN_Init(void)
@@ -37,7 +43,7 @@ void APP_MAIN_Init(void)
 	/* 启动 结束 */
 
 	/* 示例 开始 */
-//	COMPONENTS_OLED_ImageDemo();
+	APP_DEMO_BSP_LORA_Demo();
 	/* 示例 结束 */
 }
 

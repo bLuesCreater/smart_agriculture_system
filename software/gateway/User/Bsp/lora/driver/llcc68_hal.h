@@ -71,8 +71,10 @@ extern "C" {
 
 typedef enum llcc68_hal_status_e
 {
-    LLCC68_HAL_STATUS_OK    = 0,
-    LLCC68_HAL_STATUS_ERROR = 3,
+	LLCC68_HAL_STATUS_NONE	= -1,
+  LLCC68_HAL_STATUS_OK    = 0,
+  LLCC68_HAL_STATUS_ERROR = 3,
+	LLCC68_HAL_STATUS_EDGE,
 } llcc68_hal_status_t;
 
 // llcc68上下文类型

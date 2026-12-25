@@ -50,6 +50,7 @@
 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Device/ST/STM32F1xx/Include"/>
 									<listOptionValue builtIn="false" value="../Drivers/CMSIS/Include"/>
 									<listOptionValue builtIn="false" value="../User/App"/>
+									<listOptionValue builtIn="false" value="../User/App/demo"/>
 									<listOptionValue builtIn="false" value="../User/App/it"/>
 									<listOptionValue builtIn="false" value="../User/App/main"/>
 									<listOptionValue builtIn="false" value="../User/App/protocol"/>
@@ -60,6 +61,8 @@
 									<listOptionValue builtIn="false" value="../User/Bsp/dma"/>
 									<listOptionValue builtIn="false" value="../User/Bsp/led"/>
 									<listOptionValue builtIn="false" value="../User/Bsp/light_sensor"/>
+									<listOptionValue builtIn="false" value="../User/Bsp/lora"/>
+									<listOptionValue builtIn="false" value="../User/Bsp/lora/driver"/>
 									<listOptionValue builtIn="false" value="../User/Bsp/sw"/>
 									<listOptionValue builtIn="false" value="../User/Common"/>
 									<listOptionValue builtIn="false" value="../User/Common/log"/>
