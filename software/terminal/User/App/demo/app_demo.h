@@ -12,6 +12,6 @@
 
 void APP_DEMO_BSP_DEBUG_TxRxDemo(void);
 
-void APP_DEMO_BSP_LORA_Demo(void);
+void APP_DEMO_BSP_LORA_TerminalDemo(void);
 
 #endif /* __APP_DEMO_H__ */

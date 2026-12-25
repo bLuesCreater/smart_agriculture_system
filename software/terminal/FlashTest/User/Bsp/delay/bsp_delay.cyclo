@@ -1,0 +1,7 @@
+../User/Bsp/delay/bsp_delay.c:15:13:BSP_DELAY_RefreshCyccnt	1
+../User/Bsp/delay/bsp_delay.c:22:6:BSP_DELAY_Init	1
+../User/Bsp/delay/bsp_delay.c:29:6:BSP_DELAY_Us	2
+../User/Bsp/delay/bsp_delay.c:39:6:BSP_DELAY_Ms	2
+../User/Bsp/delay/bsp_delay.c:47:6:BSP_DELAY_S	2
+../User/Bsp/delay/bsp_delay.c:55:10:BSP_DELAY_GetUsStamp	1
+../User/Bsp/delay/bsp_delay.c:61:10:BSP_DELAY_GetSStamp	1

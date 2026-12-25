@@ -1,0 +1,6 @@
+../User/Bsp/beep/bsp_beep.c:26:19:BSP_BEEP_Start	1
+../User/Bsp/beep/bsp_beep.c:34:19:BSP_BEEP_SetVol	6
+../User/Bsp/beep/bsp_beep.c:52:19:BSP_BEEP_GetVol	4
+../User/Bsp/beep/bsp_beep.c:64:19:BSP_BEEP_ToggleVol	1
+../User/Bsp/beep/bsp_beep.c:72:19:BSP_BEEP_Ring	1
+../User/Bsp/beep/bsp_beep.c:80:19:BSP_BEEP_Mute	1

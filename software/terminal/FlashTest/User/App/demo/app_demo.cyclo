@@ -1,0 +1,2 @@
+../User/App/demo/app_demo.c:17:6:APP_DEMO_BSP_DEBUG_TxRxDemo	2
+../User/App/demo/app_demo.c:38:6:APP_DEMO_BSP_LORA_TerminalDemo	6

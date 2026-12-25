@@ -18,12 +18,13 @@
 
 
 // 射频参数
-#define FREQ_HZ 				(470 * 100 * 10000UL) 	///< 中心频点:470MHz
-#define TX_PWR_DBM 			22 											///< 发射功率
-#define TX_TIMEOUT_MS 	1000										///< 发送超时值
-#define PREAMBLE_SYMB 	8 											///< 前导码长度(符号)
-#define TX_BASE_ADDR 		(0x00)									///< 发送缓冲基址
-#define RX_BASE_ADDR 		(0x00)									///< 接收缓冲基址
+#define FREQ_HZ 									(470 * 100 * 10000UL) 	///< 中心频点:470MHz
+#define TX_PWR_DBM 								22 											///< 发射功率
+#define TX_TIMEOUT_MS 						1000										///< 发送超时值
+#define PREAMBLE_SYMB 						8 											///< 前导码长度(符号)
+#define TX_BASE_ADDR 							(0x00)									///< 发送缓冲基址
+#define RX_BASE_ADDR 							(0x00)									///< 接收缓冲基址
+#define TRY_EXTI_HANDLE_CNT_MAX 	3												///< 尝试处理外部中断次数上限
 
 
 // HAL上下文
@@ -40,6 +41,8 @@ static const void * pContext = &HalContext;
 static volatile BSP_LORA_Stat_t Stat = BSP_LORA_STAT_NONE;
 // 外部中断标志
 static volatile uint8_t ExtiFlag = 0;
+// 外部中断尝试处理次数
+static volatile uint8_t TryExtiHandleCnt = 0;
 // 收发缓冲区
 static uint8_t TxBuf[BSP_LORA_PACKET_SIZE_MAX] = {0};
 static uint8_t TxSize = 0;
@@ -249,27 +252,41 @@ static BSP_LORA_Ret_t ExtiHandle()
 	// 如果获取中断请求掩码失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
+		// 外部中断尝试处理次数增加
+		TryExtiHandleCnt ++;
+		// 如果外部中断尝试处理次数超过上限
+		if(TryExtiHandleCnt >= TRY_EXTI_HANDLE_CNT_MAX)
+		{
+			// 更新状态:初始化
+			Stat = BSP_LORA_STAT_INIT;
+			// 消费外部中断标志
+			ExtiFlag = 0;
+			// 外部中断尝试处理次数清零
+			TryExtiHandleCnt = 0;
+		}
 		// 返回错误值
 		return BSP_LORA_RET_ERROR_PROCESS_FUNC_GET_AND_CLEAR_IRQ_STATUS;
 	}
 	// 如果传输完成
-	if((IrqMask & LLCC68_IRQ_TX_DONE) != 0)
+	if(((IrqMask & LLCC68_IRQ_TX_DONE) != 0) && (Stat == BSP_LORA_STAT_TX_ING))
 	{
 		// 更新状态:传输完成
 		Stat = BSP_LORA_STAT_TX_DONE;
 	}
 	// 否则,如果传输超时
-	else if((IrqMask & LLCC68_IRQ_TIMEOUT) != 0)
+	else if(((IrqMask & LLCC68_IRQ_TIMEOUT) != 0) && (Stat == BSP_LORA_STAT_TX_ING))
 	{
 		// 更新状态:传输超时
 		Stat = BSP_LORA_STAT_TX_TIMEOUT;
 	}
 	// 否则,如果接收完成
-	else if(((IrqMask & LLCC68_IRQ_RX_DONE) != 0))
+	else if(((IrqMask & LLCC68_IRQ_RX_DONE) != 0) && (Stat == BSP_LORA_STAT_RX_ING))
 	{
 		// 更新状态:接收完成
 		Stat = BSP_LORA_STAT_RX_DONE;
 	}
+	// 外部中断尝试处理次数清零
+	TryExtiHandleCnt = 0;
 	// 消费外部中断标志
 	ExtiFlag = 0;
 	// 返回'返回值'
@@ -341,6 +358,7 @@ BSP_LORA_Ret_t BSP_LORA_SM(BSP_LORA_Stat_t * pStat)
 	// 如果发生中断
 	if(ExtiFlag == 1)
 	{
+		// 处理外部中断
 		return ExtiHandle();
 	}
 	// 处理状态
@@ -376,7 +394,7 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 		return BSP_LORA_RET_ERROR_PARAM_POINTER_NULL;
 	}
 	// 传输大小超过单包最大大小
-	if(Size > BSP_LORA_PACKET_SIZE_MAX)
+	if(Size > BSP_LORA_PACKET_SIZE_MAX || Size == 0)
 	{
 		// 返回'错误'
 		return BSP_LORA_RET_ERROR_PARAM_OUT_OF_RANGE;

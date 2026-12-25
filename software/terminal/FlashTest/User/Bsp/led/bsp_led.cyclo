@@ -1,0 +1,6 @@
+../User/Bsp/led/bsp_led.c:32:18:BSP_LED_Start	1
+../User/Bsp/led/bsp_led.c:41:18:BSP_LED_SetBrt	8
+../User/Bsp/led/bsp_led.c:67:18:BSP_LED_GetBrt	6
+../User/Bsp/led/bsp_led.c:88:18:BSP_LED_TurnOn	3
+../User/Bsp/led/bsp_led.c:101:18:BSP_LED_TurnOff	3
+../User/Bsp/led/bsp_led.c:114:18:BSP_LED_Toggle	3

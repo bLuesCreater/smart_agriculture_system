@@ -1,0 +1,9 @@
+../User/Bsp/debug/bsp_debug.c:70:13:ClearBuf	1
+../User/Bsp/debug/bsp_debug.c:77:13:TxSM	5
+../User/Bsp/debug/bsp_debug.c:107:13:RxSM	5
+../User/Bsp/debug/bsp_debug.c:125:6:BSP_DEBUG_TxCpltCallback	1
+../User/Bsp/debug/bsp_debug.c:131:6:BSP_DEBUG_RxEventCallback	1
+../User/Bsp/debug/bsp_debug.c:138:6:BSP_DEBUG_SM	1
+../User/Bsp/debug/bsp_debug.c:145:6:BSP_DEBUG_ReadyTx	1
+../User/Bsp/debug/bsp_debug.c:152:10:BSP_DEBUG_TryRx	2
+../User/Bsp/debug/bsp_debug.c:169:5:__io_putchar	1

@@ -1,0 +1,5 @@
+../User/Bsp/lora/driver/llcc68_hal.c:46:28:wait_on_busy	3
+../User/Bsp/lora/driver/llcc68_hal.c:76:21:llcc68_hal_write	5
+../User/Bsp/lora/driver/llcc68_hal.c:132:21:llcc68_hal_read	6
+../User/Bsp/lora/driver/llcc68_hal.c:206:21:llcc68_hal_reset	1
+../User/Bsp/lora/driver/llcc68_hal.c:227:21:llcc68_hal_wakeup	1

@@ -18,12 +18,13 @@
 
 
 // 射频参数
-#define FREQ_HZ 				(470 * 100 * 10000UL) 	///< 中心频点:470MHz
-#define TX_PWR_DBM 			22 											///< 发射功率
-#define TX_TIMEOUT_MS 	1000										///< 发送超时值
-#define PREAMBLE_SYMB 	8 											///< 前导码长度(符号)
-#define TX_BASE_ADDR 		(0x00)									///< 发送缓冲基址
-#define RX_BASE_ADDR 		(0x00)									///< 接收缓冲基址
+#define FREQ_HZ 									(470 * 100 * 10000UL) 	///< 中心频点:470MHz
+#define TX_PWR_DBM 								22 											///< 发射功率
+#define TX_TIMEOUT_MS 						1000										///< 发送超时值
+#define PREAMBLE_SYMB 						8 											///< 前导码长度(符号)
+#define TX_BASE_ADDR 							(0x00)									///< 发送缓冲基址
+#define RX_BASE_ADDR 							(0x00)									///< 接收缓冲基址
+#define TRY_EXTI_HANDLE_CNT_MAX 	3												///< 尝试处理外部中断次数上限
 
 
 // HAL上下文
@@ -37,7 +38,11 @@ static llcc68_hal_context_t HalContext = {
 // 上下文
 static const void * pContext = &HalContext;
 // 状态
-volatile BSP_LORA_Stat_t Stat = BSP_LORA_STAT_IDLE;
+static volatile BSP_LORA_Stat_t Stat = BSP_LORA_STAT_NONE;
+// 外部中断标志
+static volatile uint8_t ExtiFlag = 0;
+// 外部中断尝试处理次数
+static volatile uint8_t TryExtiHandleCnt = 0;
 // 收发缓冲区
 static uint8_t TxBuf[BSP_LORA_PACKET_SIZE_MAX] = {0};
 static uint8_t TxSize = 0;
@@ -59,21 +64,11 @@ static llcc68_mod_params_lora_t ModParamsLora = {
 };
 
 
-// 开始接收
-static BSP_LORA_Ret_t StartRx(void)
+// 空闲处理
+static BSP_LORA_Ret_t IdleHandle(void)
 {
-	// 返回状态
-	llcc68_status_t llcc68_status = LLCC68_STATUS_UNKNOWN_VALUE;
-
-	// 配置使接收超时停止的事件
-	llcc68_status = llcc68_set_rx_with_timeout_in_rtc_step(pContext, LLCC68_MAX_TIMEOUT_IN_RTC_STEP);
-	if(llcc68_status != LLCC68_STATUS_OK)
-	{
-		// 更新状态
-		Stat = BSP_LORA_STAT_IDLE;
-		// 返回'错误'
-		return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_RX_WITH_TIMEOUT_IN_RTC_STEP;
-	}
+	// 更新状态:接收
+	Stat = BSP_LORA_STAT_RX_START;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
 }
@@ -91,6 +86,10 @@ static BSP_LORA_Ret_t StartTx(void)
 	// 如果设置待机模式失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
+		// 重置传输大小
+		TxSize = 0;
+		// 更新状态:空闲
+		Stat = BSP_LORA_STAT_IDLE;
 		// 返回
 		return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_STANDBY;
 	}
@@ -105,8 +104,10 @@ static BSP_LORA_Ret_t StartTx(void)
 	// 如果设置LORA包参数失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
-		// 更新状态
-		Stat = BSP_LORA_STAT_RX;
+		// 重置传输大小
+		TxSize = 0;
+		// 更新状态:空闲
+		Stat = BSP_LORA_STAT_IDLE;
 		// 返回
 		return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_LORA_PKT_PARAMS;
 	}
@@ -115,8 +116,10 @@ static BSP_LORA_Ret_t StartTx(void)
 	// 如果写入失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
-		// 更新状态
-		Stat = BSP_LORA_STAT_RX;
+		// 重置传输大小
+		TxSize = 0;
+		// 更新状态:空闲
+		Stat = BSP_LORA_STAT_IDLE;
 		// 返回
 		return BSP_LORA_RET_ERROR_PROCESS_FUNC_WRITE_BUFFER;
 	}
@@ -125,70 +128,169 @@ static BSP_LORA_Ret_t StartTx(void)
 	// 如果设置失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
-		// 更新状态
-		Stat = BSP_LORA_STAT_RX;
+		// 重置传输大小
+		TxSize = 0;
+		// 更新状态:空闲
+		Stat = BSP_LORA_STAT_IDLE;
 		// 返回
 		return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_TX;
 	}
+	// 更新状态:正在传输
+	Stat = BSP_LORA_STAT_TX_ING;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
 }
 
+// 传输中处理
+static BSP_LORA_Ret_t TxingHandle(void)
+{
+	return BSP_LORA_RET_OK;
+}
+
+// 传输完成处理
+static BSP_LORA_Ret_t TxDoneHandle(void)
+{
+	// 重置传输大小
+	TxSize = 0;
+	// 更新状态:空闲
+	Stat = BSP_LORA_STAT_IDLE;
+	// 返回OK
+	return BSP_LORA_RET_OK;
+}
+
+// 传输超时处理
+static BSP_LORA_Ret_t TxTimeoutHandle(void)
+{
+	// 重置传输大小
+	TxSize = 0;
+	// 更新状态:空闲
+	Stat = BSP_LORA_STAT_IDLE;
+	// 返回OK
+	return BSP_LORA_RET_OK;
+}
+
+// 开始接收
+ static BSP_LORA_Ret_t StartRx(void)
+{
+	// 返回状态
+	llcc68_status_t llcc68_status = LLCC68_STATUS_UNKNOWN_VALUE;
+
+	// 配置使接收超时停止的事件
+	llcc68_status = llcc68_set_rx_with_timeout_in_rtc_step(pContext, LLCC68_MAX_TIMEOUT_IN_RTC_STEP);
+	if(llcc68_status != LLCC68_STATUS_OK)
+	{
+		// 更新状态
+		Stat = BSP_LORA_STAT_IDLE;
+		// 返回'错误'
+		return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_RX_WITH_TIMEOUT_IN_RTC_STEP;
+	}
+	// 更新状态:正在接收
+	Stat = BSP_LORA_STAT_RX_ING;
+	// 返回'OK'
+	return BSP_LORA_RET_OK;
+}
+
+// 接收中处理
+static BSP_LORA_Ret_t RxingHandle(void)
+{
+	return BSP_LORA_RET_OK;
+}
+
+// 接收完成处理
+static BSP_LORA_Ret_t RxDoneHandle(void)
+{
+	// llcc68返回状态
+	llcc68_status_t llcc68_status = LLCC68_STATUS_UNKNOWN_VALUE;
+	// 接收缓冲区状态
+	llcc68_rx_buffer_status_t RxBufferStatus = {0};
+	// 返回值
+	BSP_LORA_Ret_t Ret = BSP_LORA_RET_NONE;
+
+	// 获取接收缓冲区状态
+	llcc68_status = llcc68_get_rx_buffer_status(pContext, &RxBufferStatus);
+	// 如果获取接收缓冲区状态失败
+	if(llcc68_status != LLCC68_STATUS_OK)
+	{
+		// 更新返回值
+		Ret =  BSP_LORA_RET_ERROR_PROCESS_FUNC_GET_RX_BUFFER_STATUS;
+	}
+	// 否则
+	else
+	{
+		// 从射频接收缓冲区存储空间读取数据
+		llcc68_status = llcc68_read_buffer(pContext, RxBufferStatus.buffer_start_pointer, RxBuf, RxBufferStatus.pld_len_in_bytes);
+		// 如果读取失败
+		if(llcc68_status != LLCC68_STATUS_OK)
+		{
+			Ret = BSP_LORA_RET_ERROR_PROCESS_FUNC_READ_BUFFER;
+		}
+		// 否则
+		else
+		{
+			// 更新接收大小
+			RxSize = RxBufferStatus.pld_len_in_bytes;
+			// 更新返回值
+			Ret =  BSP_LORA_RET_OK;
+		}
+	}
+	// 更新状态:空闲
+	Stat = BSP_LORA_STAT_IDLE;
+	// 返回返回值
+	return Ret;
+}
+
 // 中断处理
-static BSP_LORA_Ret_t ExtiHandle(void)
+static BSP_LORA_Ret_t ExtiHandle()
 {
 	// 中断请求掩码
 	llcc68_irq_mask_t IrqMask = LLCC68_IRQ_NONE;
 	// 返回状态
 	llcc68_status_t llcc68_status = LLCC68_STATUS_UNKNOWN_VALUE;
-	// 返回值
-	BSP_LORA_Ret_t Ret = BSP_LORA_RET_NONE;
 
 	// 获取中断请求掩码
 	llcc68_status = llcc68_get_and_clear_irq_status(pContext, &IrqMask);
 	// 如果获取中断请求掩码失败
 	if(llcc68_status != LLCC68_STATUS_OK)
 	{
-		// 更新返回值
-		Ret = BSP_LORA_RET_ERROR_PROCESS_FUNC_GET_AND_CLEAR_IRQ_STATUS;
+		// 外部中断尝试处理次数增加
+		TryExtiHandleCnt ++;
+		// 如果外部中断尝试处理次数超过上限
+		if(TryExtiHandleCnt >= TRY_EXTI_HANDLE_CNT_MAX)
+		{
+			// 更新状态:初始化
+			Stat = BSP_LORA_STAT_INIT;
+			// 消费外部中断标志
+			ExtiFlag = 0;
+			// 外部中断尝试处理次数清零
+			TryExtiHandleCnt = 0;
+		}
+		// 返回错误值
+		return BSP_LORA_RET_ERROR_PROCESS_FUNC_GET_AND_CLEAR_IRQ_STATUS;
 	}
-	// 否则,如果传输完成
-	else if((IrqMask & LLCC68_IRQ_TX_DONE) != 0)
+	// 如果传输完成
+	if(((IrqMask & LLCC68_IRQ_TX_DONE) != 0) && (Stat == BSP_LORA_STAT_TX_ING))
 	{
-		// 重置传输大小
-		TxSize = 0;
-		// 更新返回值
-		Ret = BSP_LORA_RET_OK;
+		// 更新状态:传输完成
+		Stat = BSP_LORA_STAT_TX_DONE;
 	}
 	// 否则,如果传输超时
-	else if((IrqMask & LLCC68_IRQ_TIMEOUT) != 0)
+	else if(((IrqMask & LLCC68_IRQ_TIMEOUT) != 0) && (Stat == BSP_LORA_STAT_TX_ING))
 	{
-		// 重置传输大小
-		TxSize = 0;
-		// 更新返回值
-		Ret = BSP_LORA_RET_OK;
+		// 更新状态:传输超时
+		Stat = BSP_LORA_STAT_TX_TIMEOUT;
 	}
 	// 否则,如果接收完成
-	else if(((IrqMask & LLCC68_IRQ_RX_DONE) != 0))
+	else if(((IrqMask & LLCC68_IRQ_RX_DONE) != 0) && (Stat == BSP_LORA_STAT_RX_ING))
 	{
-		// 接收缓冲区状态
-		llcc68_rx_buffer_status_t RxBufferStatus = {0};
-
-		// 如果获取接收缓冲区状态成功
-		if(llcc68_get_rx_buffer_status(pContext, &RxBufferStatus) == LLCC68_STATUS_OK)
-		{
-			// 更新接收大小
-			RxSize = RxBufferStatus.pld_len_in_bytes;
-			// 更新接收缓冲区
-			llcc68_read_buffer(pContext, RxBufferStatus.buffer_start_pointer, RxBuf, RxSize);
-		}
-		// 更新返回值
-		Ret = BSP_LORA_RET_OK;
+		// 更新状态:接收完成
+		Stat = BSP_LORA_STAT_RX_DONE;
 	}
-	// 更新状态:重新接收
-	Stat = BSP_LORA_STAT_RX;
+	// 外部中断尝试处理次数清零
+	TryExtiHandleCnt = 0;
+	// 消费外部中断标志
+	ExtiFlag = 0;
 	// 返回'返回值'
-	return Ret;
+	return BSP_LORA_RET_OK;
 }
 
 // LORA初始化
@@ -232,8 +334,8 @@ static BSP_LORA_Ret_t Init(void)
 	if(llcc68_status != LLCC68_STATUS_OK) return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_LORA_PKT_PARAMS;
 	llcc68_status = llcc68_set_dio_irq_params(pContext, LLCC68_IRQ_ALL, LLCC68_IRQ_ALL, LLCC68_IRQ_NONE, LLCC68_IRQ_NONE); 	// 13. 设置哪些中断信号被重定向到专用 DIO 引脚
 	if(llcc68_status != LLCC68_STATUS_OK) return BSP_LORA_RET_ERROR_PROCESS_FUNC_SET_DIO_IRQ_PARAMS;
-	// 更新状态
-	Stat = BSP_LORA_STAT_RX;
+	// 更新状态:开始接收
+	Stat = BSP_LORA_STAT_RX_START;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
 }
@@ -243,22 +345,35 @@ static BSP_LORA_Ret_t Init(void)
 void BSP_LORA_EXTI_Callback(uint16_t GPIO_Pin)
 {
 	UNUSED(GPIO_Pin);
-	Stat = BSP_LORA_STAT_EXTI;
+	// 产生外部中断标志
+	ExtiFlag = 1;
 }
+
 
 // LORA状态机
 BSP_LORA_Ret_t BSP_LORA_SM(BSP_LORA_Stat_t * pStat)
 {
 	// 获取状态
 	*pStat = Stat;
+	// 如果发生中断
+	if(ExtiFlag == 1)
+	{
+		// 处理外部中断
+		return ExtiHandle();
+	}
 	// 处理状态
 	switch(Stat)
 	{
-	case BSP_LORA_STAT_IDLE: Stat = BSP_LORA_STAT_INIT; return BSP_LORA_RET_OK;
+	case BSP_LORA_STAT_NONE: Stat = BSP_LORA_STAT_INIT; return BSP_LORA_RET_OK;
+	case BSP_LORA_STAT_IDLE: return IdleHandle();
 	case BSP_LORA_STAT_INIT: return Init();
-	case BSP_LORA_STAT_TX: return StartTx();
-	case BSP_LORA_STAT_RX: return StartRx();
-	case BSP_LORA_STAT_EXTI: return ExtiHandle();
+	case BSP_LORA_STAT_TX_START: return StartTx();
+	case BSP_LORA_STAT_TX_ING: return TxingHandle();
+	case BSP_LORA_STAT_TX_DONE: return TxDoneHandle();
+	case BSP_LORA_STAT_TX_TIMEOUT: return TxTimeoutHandle();
+	case BSP_LORA_STAT_RX_START: return StartRx();
+	case BSP_LORA_STAT_RX_ING: return RxingHandle();
+	case BSP_LORA_STAT_RX_DONE: return RxDoneHandle();
 	default: return BSP_LORA_RET_NONE;
 	}
 }
@@ -266,11 +381,11 @@ BSP_LORA_Ret_t BSP_LORA_SM(BSP_LORA_Stat_t * pStat)
 // LORA准备传输
 BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 {
-	// 如果正在发送
-	if(Stat == BSP_LORA_STAT_TX)
+	// 如果未准备传输环境
+	if(TxSize != 0)
 	{
 		// 返回'错误'
-		return BSP_LORA_RET_ERROR_PROCESS_BUSY;
+		return BSP_LORA_RET_ERROR_PROCESS_BUF_TX_DIRTY;
 	}
 	// 如果参数为空地址
 	if(pBytes == NULL)
@@ -279,7 +394,7 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 		return BSP_LORA_RET_ERROR_PARAM_POINTER_NULL;
 	}
 	// 传输大小超过单包最大大小
-	if(Size > BSP_LORA_PACKET_SIZE_MAX)
+	if(Size > BSP_LORA_PACKET_SIZE_MAX || Size == 0)
 	{
 		// 返回'错误'
 		return BSP_LORA_RET_ERROR_PARAM_OUT_OF_RANGE;
@@ -289,7 +404,7 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 	// 更新传输大小
 	TxSize = Size;
 	// 更新状态
-	Stat = BSP_LORA_STAT_TX;
+	Stat = BSP_LORA_STAT_TX_START;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
 }
@@ -297,11 +412,11 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 // LORA尝试接收
 BSP_LORA_Ret_t BSP_LORA_TryRx(uint8_t * pBytes, uint8_t * pSize)
 {
-	// 如果正在接收
-	if(Stat == BSP_LORA_STAT_RX)
+	// 如果未接收到数据
+	if(RxSize == 0)
 	{
 		// 返回'错误'
-		return BSP_LORA_RET_ERROR_PROCESS_BUSY;
+		return BSP_LORA_RET_ERROR_PROCESS_BUF_RX_EMPTY;
 	}
 	// 如果参数为空地址
 	if(pBytes == NULL || pSize == NULL)
@@ -309,23 +424,13 @@ BSP_LORA_Ret_t BSP_LORA_TryRx(uint8_t * pBytes, uint8_t * pSize)
 		// 返回'参数空指针'
 		return BSP_LORA_RET_ERROR_PARAM_POINTER_NULL;
 	}
-	// 如果接收大小为0:未收到数据
-	if(RxSize == 0)
-	{
-		// 返回'空接收缓冲区'
-		return BSP_LORA_RET_ERROR_PROCESS_BUF_RX_EMPTY;
-	}
 
 	// 拷贝接收缓冲区内存到字节源
 	memcpy((void *)pBytes, (const void *)RxBuf, RxSize);
 	// 获取接收缓冲区内存大小
 	*pSize = RxSize;
-	// 清空接收缓冲区
-	memset((void *)RxBuf, 0x00, BSP_LORA_PACKET_SIZE_MAX);
 	// 重置接收大小
 	RxSize = 0;
-	// 更新状态
-	Stat = BSP_LORA_STAT_RX;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
 }

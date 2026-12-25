@@ -1,0 +1,5 @@
+../User/Components/jw01_co2/components_jw01_co2.c:41:6:COMPONENTS_JW01_CO2_RxEventCallback	1
+../User/Components/jw01_co2/components_jw01_co2.c:47:13:Start	1
+../User/Components/jw01_co2/components_jw01_co2.c:56:13:Preheat	2
+../User/Components/jw01_co2/components_jw01_co2.c:70:6:COMPONENTS_JW01_CO2_SM	5
+../User/Components/jw01_co2/components_jw01_co2.c:82:27:COMPONENTS_JW01_CO2_GetCO2Concentration	4

@@ -1,0 +1,2 @@
+../User/Bsp/sw/bsp_sw.c:16:17:BSP_SW_Press_Callback	3
+../User/Bsp/sw/bsp_sw.c:29:17:BSP_SW_Release_Callback	3

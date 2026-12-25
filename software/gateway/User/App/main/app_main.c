@@ -25,7 +25,7 @@ void APP_MAIN_Init(void)
 	/* 启动 结束 */
 
 	/* 示例 开始 */
-	APP_DEMO_BSP_LORA_Demo();
+	APP_DEMO_BSP_LORA_GatewayDemo();
 //	APP_DEMO_BSP_DEBUG_TxRxDemo();
 	/* 示例 结束 */
 }

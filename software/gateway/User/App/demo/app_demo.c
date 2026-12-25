@@ -34,61 +34,41 @@ void APP_DEMO_BSP_DEBUG_TxRxDemo(void)
 	}
 }
 
-// LORA传输接收测试
-void APP_DEMO_BSP_LORA_Demo(void)
+// LORA网关接收测试
+void APP_DEMO_BSP_LORA_GatewayDemo(void)
 {
-	// 传输数据和大小
-	uint8_t TxData[64] = {0};
-	uint8_t TxSize = 0;
-	// 接收数据和大小
-	uint8_t RxData[64] = {0};
+	// 接收缓冲区与大小
+	uint8_t RxData[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
 	uint8_t RxSize = 0;
-	// LORA返回值
+	// 最近一次错误码
+	uint8_t Err = 0;
+	// LORA返回值与状态
 	BSP_LORA_Ret_t Ret = BSP_LORA_RET_NONE;
-	// LORA状态
 	BSP_LORA_Stat_t Stat = BSP_LORA_STAT_NONE;
-	// 上次心跳时间戳
-	uint32_t LastHeartbeatUs = 0;
-	// 心跳计数
-	uint8_t HeartbeatCnt = 0;
 
 	while(1)
 	{
 		// 执行LORA状态机
 		Ret = BSP_LORA_SM(&Stat);
-		// 初始化失败
-		if(Stat == BSP_LORA_STAT_INIT && Ret != BSP_LORA_RET_OK)
+		// 记住最近一次错误码
+		if((Ret != BSP_LORA_RET_OK) && (Ret != BSP_LORA_RET_NONE))
 		{
-			// 延时暂停DEBUG
-			BSP_DELAY_Ms(100);
+			Err = (uint8_t)Ret;
 		}
-		// 尝试接收数据
-		Ret = BSP_LORA_TryRx(RxData, &RxSize);
-		// 如果尝试接收成功
-		if(Ret == BSP_LORA_RET_OK)
-		{
-			// 拷贝接收数据到传输数据
-			memcpy((void *)TxData, (const void *)RxData, RxSize);
-			// 更新传输大小
-			TxSize = RxSize;
-			// 回发给对端
-			Ret = BSP_LORA_ReadyTx(TxData, TxSize);
-		}
-		// 如果心跳完成周期一次
-		if((BSP_DELAY_GetUsStamp() - LastHeartbeatUs) > (2 * 1000 * 1000UL))
-		{
-			// 更新上次心跳时间戳
-			LastHeartbeatUs = BSP_DELAY_GetUsStamp();
-			// 组一帧心跳数据
-			TxData[0] = 'L';
-			TxData[1] = 'o';
-			TxData[2] = 'R';
-			TxData[3] = 'a';
-			TxData[4] = (HeartbeatCnt ++);
-			// 更新传输大小
-			TxSize = 5;
-			// 发送心跳
-			Ret = BSP_LORA_ReadyTx(TxData, TxSize);
-		}
+		// 尝试接收:成功时RxSize才更新,失败保持上次值
+		BSP_LORA_TryRx(RxData, &RxSize);
+
+		// 第1行:状态机状态
+		COMPONENTS_OLED_FomatDrawSentence(0, 0, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ST:%d", (int)Stat);
+		// 第2行:最近一次错误码
+		COMPONENTS_OLED_FomatDrawSentence(0, 16, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ERR:%d", (int)Err);
+		// 第3行:最近一次接收长度
+		COMPONENTS_OLED_FomatDrawSentence(0, 32, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "LEN:%d", (int)RxSize);
+		// 第4行:载荷首字节
+		COMPONENTS_OLED_FomatDrawSentence(0, 48, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "D:%02X", RxData[0]);
+
+		COMPONENTS_OLED_Refresh();
+		// 100mS刷新一次,兼顾观察和状态机响应
+		BSP_DELAY_Ms(100);
 	}
 }

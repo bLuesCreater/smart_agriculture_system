@@ -1,0 +1,7 @@
+../User/App/it/app_it.c:26:6:HAL_GPIO_EXTI_Callback	6
+../User/App/it/app_it.c:73:6:HAL_UART_TxCpltCallback	2
+../User/App/it/app_it.c:93:6:HAL_UARTEx_RxEventCallback	3
+../User/App/it/app_it.c:117:6:HAL_UART_RxCpltCallback	1
+../User/App/it/app_it.c:128:6:HAL_UART_ErrorCallback	1
+../User/App/it/app_it.c:152:6:HAL_I2C_MasterTxCpltCallback	2
+../User/App/it/app_it.c:161:6:HAL_I2C_ErrorCallback	2

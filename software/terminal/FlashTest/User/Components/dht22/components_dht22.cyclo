@@ -1,0 +1,16 @@
+../User/Components/dht22/components_dht22.c:31:31:WaitLevel2Timeout	3
+../User/Components/dht22/components_dht22.c:51:31:SendStartSigal2Dht22	1
+../User/Components/dht22/components_dht22.c:61:31:WaitDht22Reply	1
+../User/Components/dht22/components_dht22.c:67:31:WaitDht22ReadySend	1
+../User/Components/dht22/components_dht22.c:73:31:WaitDht22ReadyBit	1
+../User/Components/dht22/components_dht22.c:79:31:WaitDht22SendBit	1
+../User/Components/dht22/components_dht22.c:85:16:ReadBit	1
+../User/Components/dht22/components_dht22.c:92:31:ReadByte	5
+../User/Components/dht22/components_dht22.c:118:31:ReadFrame	3
+../User/Components/dht22/components_dht22.c:131:31:WaitDht22ReadyEnd	1
+../User/Components/dht22/components_dht22.c:137:31:WaitDht22End	1
+../User/Components/dht22/components_dht22.c:143:13:ReadyNextStart	1
+../User/Components/dht22/components_dht22.c:148:13:WaitNextStart	2
+../User/Components/dht22/components_dht22.c:158:13:DealError	1
+../User/Components/dht22/components_dht22.c:166:6:COMPONENTS_DHT22_SM	3
+../User/Components/dht22/components_dht22.c:176:24:COMPONENTS_DHT22_GetHumidityTemperature	8
