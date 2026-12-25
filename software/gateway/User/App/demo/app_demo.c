@@ -59,7 +59,7 @@ void APP_DEMO_BSP_LORA_GatewayDemo(void)
 		BSP_LORA_TryRx(RxData, &RxSize);
 
 		// 第1行:状态机状态
-		COMPONENTS_OLED_FomatDrawSentence(0, 0, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ST:%d", (int)Stat);
+		COMPONENTS_OLED_FomatDrawSentence(0, 0, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ST:%02d", (int)Stat);
 		// 第2行:最近一次错误码
 		COMPONENTS_OLED_FomatDrawSentence(0, 16, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ERR:%d", (int)Err);
 		// 第3行:最近一次接收长度
