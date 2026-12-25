@@ -9,7 +9,7 @@
 | `main/app_main.c/.h` | 应用总入口 | 可用 |
 | `it/app_it.c/.h` | HAL 中断回调实现，转发到 Bsp / Components | 可用 |
 | `protocol/app_protocol.c/.h` | 无状态协议换算 | 仅 GBK 拆字 |
-| `demo/app_demo.c/.h` | 临时验证入口，不属于产品逻辑 | 调试口 echo 可用；LoRa 两项为空 |
+| `demo/app_demo.c/.h` | 临时验证入口，不属于产品逻辑 | 调试口 echo、LoRa 网关接收 Demo 可用 |
 
 ## 对外接口
 
@@ -29,10 +29,12 @@ void APP_MAIN_Task(void);
 ```text
 BSP_DELAY_Init()          DWT 计时，必须最先
 COMPONENTS_OLED_Init()    16 条命令 + 整屏刷新，约 23 ms
-APP_DEMO_BSP_LORA_InitDemo()   示例区，当前是空函数
+APP_DEMO_BSP_LORA_GatewayDemo()   示例区，网关接收 Demo（while(1) 不返回）
 ```
 
 `APP_MAIN_Task()`：目前只调 `BSP_DEBUG_SM()`，其余分区留空注释。
+
+> 示例区打开的是 `APP_DEMO_BSP_LORA_GatewayDemo()`，它内部是 `while(1)`，所以 `APP_MAIN_Task()` 当前不会被执行。恢复常规主循环时把示例区整行注释掉即可。
 
 主循环内的四个分区顺序固定：
 
@@ -60,13 +62,14 @@ APP_DEMO_BSP_LORA_InitDemo()   示例区，当前是空函数
 | `COMPONENTS_OLED_Init()` | 约 23 ms | 命令逐条轮询等待 + 整屏刷新 |
 | `COMPONENTS_OLED_Refresh()` | 数据变化时约 23 ms | 显存没变化时立即返回 |
 | `APP_DEMO_BSP_DEBUG_TxRxDemo()` | 永不返回 | 内部 `while(1)`，只在调试时打开 |
+| `APP_DEMO_BSP_LORA_GatewayDemo()` | 永不返回 | 内部 `while(1)`，每轮 100 ms 节流 |
 
 单轮 `APP_MAIN_Task()` 要远小于采样周期；器件变多之后，阻塞等待要拆成独立状态机。
 
 ## 已知问题
 
 - `it/app_it.c` 的 `HAL_UART_ErrorCallback` 中 USART1 分支为空，串口出错后 `bsp_debug` 的发送状态机会停在忙态，调试口静默失效。详见 [it/README.md](it/README.md)。
-- `demo/app_demo.c` 的接收缓冲只有 64 B，而 `bsp_debug` 的接收缓冲是 1024 B，超长帧会越界。属于临时测试代码，详见 [demo/README.md](demo/README.md)。
+- `demo/app_demo.c` 里调试口回环 Demo 的接收缓冲只有 64 B，而 `bsp_debug` 的接收缓冲是 1024 B，超长帧会越界。属于临时测试代码，详见 [demo/README.md](demo/README.md)。
 
 ## 新增业务模块
 

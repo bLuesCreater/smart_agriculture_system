@@ -36,10 +36,11 @@
 | 终端：SSD1306 OLED 数据刷新显示 | 已完成 |
 | 终端：LED／蜂鸣器／按键 | 已完成 |
 | 网关：OLED 显示、USART1 调试输出 | 已完成 |
-| 网关：LoRa 链路（LLCC68 板级封装与收发） | **未完成** |
+| 两端：LoRa 驱动（LLCC68 HAL + 板级状态机） | 已完成 |
+| 两端：LoRa 点对点收发联调 | **联调中**：终端可稳定发送，网关侧接收待打通 |
 | 网关 ↔ 云平台／米家接入 | 待开发 |
 
-> LoRa 部分的详细缺口与补齐顺序见 [software/gateway/User/Bsp/lora/README.md](software/gateway/User/Bsp/lora/README.md)。当前 `llcc68_hal.c` 的读写函数为空实现，链路尚不可用。
+> LoRa 的接口、状态机与调试要点见 [software/gateway/User/Bsp/lora/README.md](software/gateway/User/Bsp/lora/README.md)。HAL、板级封装与 DIO1 中断转发均已实现，两块板的 `Bsp/lora` 目录内容完全一致。
 
 ---
 
@@ -87,7 +88,7 @@ smart_agriculture_system/
 - 应用层入口固定为 `APP_MAIN_Init()` / `APP_MAIN_Task()`，由 `Core/Src/main.c` 在 `MX_*_Init()` 之后调用
 - 延时统一使用 `BSP_DELAY_Us/Ms`，不直接调用 `HAL_Delay()`
 
-每个模块目录下都有独立 `README.md`，说明接口、引脚与实现状态，共 20 份，是最细粒度的文档来源。
+每个模块目录下都有独立 `README.md`，说明接口、引脚与实现状态，共 24 份，是最细粒度的文档来源。
 
 ---
 
@@ -105,6 +106,8 @@ smart_agriculture_system/
 | 指示灯 | LED2 / LED3 | `PA8`（TIM1_CH1）/ `PB15`（TIM1_CH3N） |
 | 蜂鸣器 | 有源蜂鸣器 | `PB9`（TIM4_CH4） |
 | 按键 | SW1 / SW2 | `PB12` / `PB13`（EXTI） |
+| 无线收发 | LLCC68 | `SPI1`：SCK `PA5` / MISO `PA6` / MOSI `PA7` |
+| 片选 / 忙 / 复位 / 中断 | LLCC68 | NSS `PA4`、BUSY `PB0`、RESET `PB1`、DIO1 `PB10`（EXTI15_10） |
 | 调试串口 | — | `USART1`：TX `PA9` / RX `PA10`，115200 8N1 |
 
 ### 网关 Gateway
@@ -112,7 +115,7 @@ smart_agriculture_system/
 | 功能 | 器件 | 接口 / 引脚 |
 |------|------|-------------|
 | 无线收发 | LLCC68 | `SPI1`：SCK `PA5` / MISO `PA6` / MOSI `PA7` |
-| 片选 / 忙 / 复位 / 中断 | LLCC68 | NSS `PA4`、BUSY `PB0`、RESET `PB1`、DIO1 `PB10`（EXTI10） |
+| 片选 / 忙 / 复位 / 中断 | LLCC68 | NSS `PA4`、BUSY `PB0`、RESET `PB1`、DIO1 `PB10`（EXTI15_10） |
 | 显示 | SSD1306 128×64 | `I2C1`：SCL `PB6` / SDA `PB7`（TX DMA） |
 | 调试串口 | — | `USART1`：TX `PA9` / RX `PA10`，115200 8N1 |
 

@@ -23,7 +23,7 @@ void APP_MAIN_Init(void)
 	/* 启动 结束 */
 
 	/* 示例 开始 */
-	APP_DEMO_BSP_LORA_InitDemo();
+	APP_DEMO_BSP_LORA_GatewayDemo();
 //	APP_DEMO_BSP_DEBUG_TxRxDemo();
 	/* 示例 结束 */
 }
@@ -67,5 +67,5 @@ void APP_MAIN_Task(void)
 
 ## 改动前的注意点
 
-- 取消注释 `APP_DEMO_BSP_DEBUG_TxRxDemo()` 会让程序进入 `while(1)`，再也回不到主循环。
+- 示例区的两个 Demo 都是 `while(1)`，取消注释其中一个后就再也回不到主循环，`APP_MAIN_Task()` 不会执行。
 - 删掉某个 `_SM()` 之前确认没有别处在推进同一模块，否则该模块静默停止收发或刷新。

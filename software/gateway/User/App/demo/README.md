@@ -7,17 +7,34 @@
 | 函数 | 作用 | 状态 |
 |------|------|------|
 | `APP_DEMO_BSP_DEBUG_TxRxDemo()` | USART1 回环：收到什么发回什么 | 可用，**内部 `while(1)` 不返回** |
-| `APP_DEMO_BSP_LORA_InitDemo()` | LoRa 初始化验证 | 空实现，待补 |
-| `APP_DEMO_BSP_LORA_TxRxDemo()` | LoRa 收发验证 | 空实现，待补 |
+| `APP_DEMO_BSP_LORA_GatewayDemo()` | LoRa 网关接收：轮询状态机并把状态打到 OLED | 可用，**内部 `while(1)` 不返回** |
 
 ## 打开方式
 
 在 [app_main.c](../main/app_main.c) 的「示例」区取消注释：
 
 ```c
-APP_DEMO_BSP_LORA_InitDemo();
+APP_DEMO_BSP_LORA_GatewayDemo();
 // APP_DEMO_BSP_DEBUG_TxRxDemo();
 ```
+
+## LoRa 网关接收 Demo
+
+每轮固定顺序：`BSP_LORA_SM(&Stat)` → `BSP_LORA_TryRx(RxData, &RxSize)` → 画四行 → `COMPONENTS_OLED_Refresh()` → `BSP_DELAY_Ms(100)`。
+
+| OLED 行 | 内容 | 判读 |
+|---------|------|------|
+| 第 1 行 `ST:%02d` | 状态机状态（本轮处理前的值） | `06/07` 为接收中，`02/03` 为发送，`01` 表示正在重新初始化 |
+| 第 2 行 `ERR:%d` | 最近一次错误码 | `0` 表示状态机一直正常跑；持续非 0 说明 SPI / BUSY 有问题 |
+| 第 3 行 `LEN:%d` | 最近一次成功接收的长度 | 保持上次成功的值，不会因为失败被清零 |
+| 第 4 行 `D:%02X` | 载荷首字节 | 配合终端 Demo 的 `'T'`（0x54）判断是不是同一帧 |
+
+两个注意点：
+
+1. `BSP_LORA_TryRx()` 失败时不改 `*pSize`，所以 `LEN` 停在上次成功的值。想区分「从没收到」和「收到过」，看上电后 `LEN` 有没有从 0 变过。
+2. `BSP_LORA_SM()` 连续 3 次读 IRQ 失败会自己回 `INIT` 重新初始化，此时 `ST` 会短暂变成 `01`。这是自愈逻辑，不是死机。
+
+本 Demo 只收不发，网关下发应答要另加 `BSP_LORA_ReadyTx()`。
 
 ## 调试口回环的三个注意点
 

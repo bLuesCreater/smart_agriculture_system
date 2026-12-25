@@ -6,8 +6,8 @@
 
 | 目录 | 职责 | 主要内容 |
 |------|------|----------|
-| `App/` | 业务逻辑：初始化、采样调度、原始帧解析、显示组帧 | `main/` 总入口、`protocol/` 帧换算、`it/` HAL 回调转发 |
-| `Bsp/` | 板级封装：本板上实际存在的引脚与外设 | LED、BEEP、按键、调试口、DWT 延时、ADC+DMA、光敏 |
+| `App/` | 业务逻辑：初始化、采样调度、原始帧解析、显示组帧 | `main/` 总入口、`protocol/` 帧换算、`it/` HAL 回调转发、`demo/` 临时验证 |
+| `Bsp/` | 板级封装：本板上实际存在的引脚与外设 | LED、BEEP、按键、调试口、DWT 延时、ADC+DMA、光敏、LoRa（LLCC68） |
 | `Components/` | 器件驱动：传感器、模组、显示屏 | DHT22、JW01-CO2、土壤湿度、SSD1306 OLED |
 | `Common/` | 与硬件无关的通用模块 | 目前只有空的 `log/` |
 
@@ -19,6 +19,7 @@
 | `Components/dht22` | 直接 `HAL_GPIO_ReadPin/WritePin` 操作 PC15，微秒延时用 `BSP_DELAY_Us` |
 | `Components/jw01_co2` | 直接把 `huart2` 交给 `HAL_UARTEx_ReceiveToIdle_IT` |
 | `Components/*` → `app_protocol` | 三个器件都 include 了 `app_protocol.h`，下层引用了上层 |
+| `Bsp/lora` | 直接持有 `&hspi1` 并调用 `HAL_SPI_*`、`HAL_GPIO_*`，这是板级层的本职，不算偏差 |
 | `Common/log` | 只有空文件，日志实际仍用 `printf` 走 `bsp_debug` |
 
 ## 生命周期
@@ -49,6 +50,8 @@
 | `App/` | `main/app_main.c/.h` | 已实现：初始化 5 个模块，每轮读 4 路传感器并刷新 OLED |
 | `App/` | `protocol/app_protocol.c/.h` | 已实现：JW01 校验、DHT22 校验与换算、GBK 拆字 |
 | `App/` | `it/app_it.c/.h` | 已实现：EXTI / UART / I2C 的 HAL 回调转发 |
+| `App/` | `demo/app_demo.c/.h` | 临时验证：调试口回环、LoRa 终端上报 Demo |
+| `Bsp/` | `lora/bsp_lora.c/.h` + `lora/driver/` | 已实现：LLCC68 HAL、13 步初始化、收发状态机、DIO1 中断转发 |
 | `Bsp/` | `led/bsp_led.c/.h` | 已实现：两路 PWM 调光 |
 | `Bsp/` | `beep/bsp_beep.c/.h` | 已实现：PWM 调音量 |
 | `Bsp/` | `debug/bsp_debug.c/.h` | 已实现：USART1 收发状态机 + `printf` 重定向 |
@@ -77,6 +80,11 @@
 | `CO2_TX` / `CO2_RX` | PA2 / PA3 | USART2 | JW01-CO2，9600 8N1，仅接收 |
 | `RXD` / `TXD` | PA9 / PA10 | USART1 | 调试口，115200 8N1 |
 | `SCK` / `SDA` | PB6 / PB7 | I2C1 | SSD1306，地址 `0x3C`，400 kHz |
+| `LORA_NSS` | PA4 | GPIO 推挽输出 | LLCC68 片选，上电默认拉高 |
+| `LORA_SPI_SCK` / `LORA_MISO` / `LORA_MOSI` | PA5 / PA6 / PA7 | SPI1 | LLCC68，模式 0，预分频 32 约 2.25 MHz |
+| `LORA_BUSY` | PB0 | GPIO 输入 | 每次 SPI 事务前必须等它变低 |
+| `LORA_RESET` | PB1 | GPIO 推挽输出 | 硬件复位，低脉冲 1 ms |
+| `LORA_DIO1` | PB10 | EXTI15_10 | 上升沿触发，转 `BSP_LORA_EXTI_Callback()` |
 
 > USART1 的 User Label 与实际方向相反：`RXD` 标在 PA9（实际是 TX），`TXD` 标在 PA10（实际是 RX）。`bsp_debug` 只用外设句柄，不读这两个宏，所以不影响功能，但改引脚时别按名字判断。
 
@@ -95,7 +103,7 @@
 
 ## 编译配置
 
-`.cproject` 已加入 `User` 下全部 29 条 include 路径（`App/main`、`App/protocol`、`App/it`、`Bsp/*`、`Components/*`、`Components/oled/font/size*`、`Common/log` 等）。新增子目录时要同步添加，否则头文件报 not found。项目内 `.c` 默认全部参与编译，不需要手动加入构建。
+`.cproject` 已加入 `User` 下全部 32 条 include 路径（`App/*`、`Bsp/*`、`Bsp/lora/driver`、`Components/*`、`Components/oled/font/size*`、`Common/log` 等）。新增子目录时要同步添加，否则头文件报 not found。项目内 `.c` 默认全部参与编译，不需要手动加入构建。
 
 其他必要选项：
 
@@ -103,6 +111,8 @@
 -finput-charset=GBK -fexec-charset=GBK      # OLED 字库与中文字面量按 GBK 编码
 -u _printf_float                            # 显示 %.2f 需要，去除后约省 7 KB Flash
 ```
+
+Debug 配置默认 `-O0`，HAL 全量参与编译时 64 KB Flash 余量很小，加入 LoRa 驱动后曾出现 `region FLASH overflowed`。超容量时改优化等级（`-Os` / `-Og`）或去掉 `-u _printf_float`，不要靠删模块腾空间。
 
 ## 命名与返回码约定
 

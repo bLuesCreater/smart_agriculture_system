@@ -9,6 +9,7 @@
 | `main/app_main.c/.h` | 应用总入口，`APP_MAIN_Init()` / `APP_MAIN_Task()` | 已实现 |
 | `protocol/app_protocol.c/.h` | JW01-CO2 校验、DHT22 校验与换算、GBK 拆字 | 已实现 |
 | `it/app_it.c/.h` | HAL 中断回调实现，转发到 Bsp / Components | 已实现 |
+| `demo/app_demo.c/.h` | 临时验证入口，不属于产品逻辑 | 调试口回环、LoRa 终端上报 Demo |
 
 ## 对外接口
 
@@ -31,6 +32,8 @@ void APP_MAIN_Init(void)
     COMPONENTS_OLED_Init();                 /* 发初始化命令表 + 清屏 */
     BSP_LED_Start();
     BSP_BEEP_Start();
+
+    APP_DEMO_BSP_LORA_TerminalDemo();       /* 示例区：LoRa 上报 Demo，while(1) 不返回 */
 }
 
 void APP_MAIN_Task(void)
@@ -61,6 +64,8 @@ void APP_MAIN_Task(void)
 - 三个 `*_SM()` 是各模块的节拍，删掉串口或传感器就不工作，每轮都要调用。
 - 返回值为 `OK` 之外时跳过对应行，不画脏数据：DHT22 忙/超时就不刷温湿度，CO2 预热未完成就不刷浓度。
 - 本任务里有两处阻塞：DHT22 单总线读取（约 4~5 ms）和 OLED 等待 DMA 完成（数据变化时约 23 ms，超时上限 100 ms）。单轮最坏在 30 ms 量级，后续接入更多器件时要拆成独立状态机。
+
+> 示例区目前打开的是 `APP_DEMO_BSP_LORA_TerminalDemo()`，它内部是 `while(1)`，所以上面的采样与显示流程暂时不会运行。做 LoRa 联调时保持现状，恢复传感器显示时把示例区整行注释掉即可。
 
 ## 数据流
 

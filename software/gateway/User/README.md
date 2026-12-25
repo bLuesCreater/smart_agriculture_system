@@ -20,11 +20,11 @@ User
 │   ├── main        APP_MAIN_Init / APP_MAIN_Task
 │   ├── it          HAL 弱回调转发
 │   ├── protocol    GBK 拆字等纯函数
-│   └── demo        临时测试入口
+│   └── demo        临时测试入口（含 LoRa 网关接收 Demo）
 ├── Bsp
 │   ├── debug       USART1 收发状态机 + printf 重定向
 │   ├── delay       DWT 微秒/毫秒延时
-│   └── lora        LLCC68 模组（官方驱动已就位，板级封装待补）
+│   └── lora        LLCC68 模组（官方驱动 + 板级状态机，已可用）
 ├── Components
 │   └── oled        SSD1306 128×64 I2C 显示
 └── Common          预留
@@ -40,14 +40,14 @@ Core/Src/main.c
 ```
 
 - 上层可以 include 下层，下层不能 include 上层的业务头文件。唯一的例外是 `Components/oled` include 了 `App/protocol/app_protocol.h`（GBK 拆字），见 [Components/README.md](Components/README.md)。
-- 中断里只置标志，解析与动作都在 `APP_MAIN_Task()` 里完成。
+- 中断里只置标志，解析与动作都在 `APP_MAIN_Task()` 里完成。`BSP_LORA_EXTI_Callback()` 也只置 `ExtiFlag`，寄存器操作留给 `BSP_LORA_SM()`。
 
 ## 命名约定
 
 | 前缀 | 层 | 例子 |
 |------|-----|------|
 | `APP_` | App | `APP_MAIN_Task`、`APP_PROTOCOL_GbkRaw2Word` |
-| `BSP_` | Bsp | `BSP_DEBUG_SM`、`BSP_DELAY_Us` |
+| `BSP_` | Bsp | `BSP_DEBUG_SM`、`BSP_DELAY_Us`、`BSP_LORA_SM` |
 | `COMPONENTS_` | Components | `COMPONENTS_OLED_Refresh` |
 | `COMMON_` | Common | 预留 |
 
@@ -56,9 +56,9 @@ Core/Src/main.c
 ## 构建
 
 - 工程用 STM32CubeIDE 打开，`gateway.ioc` 是 CubeMX 配置源，构建输出在 `Debug/`。
-- `.cproject` 里共 11 条 include 路径，全部指向 `User/` 下的模块子目录。**新增目录必须同步登记**，否则编译报找不到头文件。
+- `.cproject` 里共 11 条 include 路径（含 `Bsp/lora` 与 `Bsp/lora/driver`），全部指向 `User/` 下的模块子目录。**新增目录必须同步登记**，否则编译报找不到头文件。
 - `Common/` 目前不在 include 路径里，往里放文件时要先加上。
-- 参考构建结果（全量一次）：`text 20156  data 12  bss 5996`，4 条警告全部来自 `Bsp/lora/driver/llcc68_hal.c` 的空实现。
+- Debug 配置默认 `-O0`，HAL 全量参与编译时 Flash 余量偏紧（终端侧曾出现 `region FLASH overflowed`）。遇到超容量先改 `-Os` 或去掉 `-u _printf_float`，不要靠删模块腾空间。
 
 ## 编码
 
@@ -76,7 +76,7 @@ Core/Src/main.c
 | 调试串口 USART1（收发状态机 + `printf`） | 可用 |
 | DWT 延时与时间戳 | 可用 |
 | GBK 拆字 | 可用 |
-| LoRa LLCC68 | **未完成**：`llcc68_hal.c` 四个函数为空，`bsp_lora.c` 无实现，见 [Bsp/lora/README.md](Bsp/lora/README.md) |
+| LoRa LLCC68 | 可用：HAL 四个函数 + 13 步初始化 + 收发状态机 + DIO1 EXTI 转发，见 [Bsp/lora/README.md](Bsp/lora/README.md) |
 
 ## 新增模块的步骤
 

@@ -1,14 +1,13 @@
 # Bsp lora
 
-LLCC68£¨Semtech£©Sub-GHz ÊÕ·¢Ä£×éµÄ°å¼¶·â×°¡£Çý¶¯±¾ÌåÊÇ Semtech ¹Ù·½ BSD Ðí¿ÉÊµÏÖ£¬Ô­Ñù·ÅÔÚ `driver/`£»±¾²ã¸ºÔðÒý½Å¡¢SPI Ê±ÐòÓë¶ÔÍâ½Ó¿Ú¡£
+LLCC68£¨Semtech£©Sub-GHz ÊÕ·¢Ä£×éµÄ°å¼¶·â×°¡£Çý¶¯±¾ÌåÊÇ Semtech ¹Ù·½ÊµÏÖ£¬Ô­Ñù·ÅÔÚ `driver/`£»±¾²ã¸ºÔðÒý½Å¡¢SPI Ê±Ðò¡¢DIO1 ÖÐ¶ÏÓëÊÕ·¢×´Ì¬»ú¡£
 
 ## Ä¿Â¼
 
 | Â·¾¶ | ÄÚÈÝ |
 |------|------|
-| `bsp_lora.c/.h` | °å¼¶·â×°£¬**µ±Ç°Îª¿Õ£¬Ö»ÓÐ include** |
-| `driver/` | Semtech ¹Ù·½ LLCC68 Çý¶¯ v2.5.0£¨GBK£¬×¢ÊÍÒÑÖÐÎÄ»¯£©£¬ÓÃ·¨¼û [driver/README.md](driver/README.md) |
-| `.github/`¡¢`.gitignore` | ¹Ù·½²Ö¿â²ÐÁô£¬Óë¹Ì¼þÎÞ¹Ø£¬¿ÉÉ¾ |
+| `bsp_lora.c/.h` | °å¼¶·â×°£ºHAL ÉÏÏÂÎÄ¡¢13 ²½ÉÏµç³õÊ¼»¯¡¢×´Ì¬»ú¡¢ÊÕ·¢»º³å¡¢¶ÔÍâ½Ó¿Ú |
+| `driver/` | Semtech ¹Ù·½ LLCC68 Çý¶¯ v2.5.0£¨GBK£¬×¢ÊÍÒÑÖÐÎÄ»¯£©+ ÒÑÊµÏÖµÄ HAL£¬ÓÃ·¨¼û [driver/README.md](driver/README.md) |
 
 ## Ó²¼þÁ¬½Ó
 
@@ -24,34 +23,100 @@ LLCC68£¨Semtech£©Sub-GHz ÊÕ·¢Ä£×éµÄ°å¼¶·â×°¡£Çý¶¯±¾ÌåÊÇ Semtech ¹Ù·½ BSD Ðí¿ÉÊµÏ
 
 SPI1 ²ÎÊý£ºÖ÷»ú¡¢8 Î»¡¢MSB ÏÈ³ö¡¢CPOL = 0¡¢CPHA = 1Edge£¨Ä£Ê½ 0£©¡¢Ô¤·ÖÆµ 32 ¡ú 2.25 MHz£¬ÔÚ LLCC68 µÄ 16 MHz ÉÏÏÞÄÚ¡£
 
-Òý½Åºê¶¼ÔÚ `Core/Inc/main.h`£º`LORA_NSS_Pin`¡¢`LORA_BUSY_Pin`¡¢`LORA_RESET_Pin`¡¢`LORA_DIO1_Pin` ¼°¶ÔÓ¦µÄ `_GPIO_Port`¡£
+Òý½Åºê¶¼ÔÚ `Core/Inc/main.h`£º`LORA_NSS_Pin`¡¢`LORA_BUSY_Pin`¡¢`LORA_RESET_Pin`¡¢`LORA_DIO1_Pin`¡¢`LORA_DIO1_EXTI_IRQn` ¼°¶ÔÓ¦µÄ `_GPIO_Port`¡£Íø¹Ø°åÓëÖÕ¶Ë°åµÄ LoRa Òý½ÅÍêÈ«Ò»ÖÂ¡£
 
-## µ±Ç°×´Ì¬£ºÎ´Íê³É
+## ÏÖ×´£º¿ÉÓÃ
 
-±àÒëÄÜ¹ý¡¢Á´½ÓÄÜ¹ý£¬µ«¹¦ÄÜ²»¿ÉÓÃ£º
+- `driver/llcc68_hal.c`£º`write` / `read` / `reset` / `wakeup` ËÄ¸öº¯ÊýÒÑÊµÏÖ£¬Ã¿´Î SPI ÊÂÎñÇ°ÂÖÑ¯ BUSY£¬ÉÏÏÞ 20 ms¡£
+- `bsp_lora.c`£ºHAL ÉÏÏÂÎÄÊµÀý¡¢13 ²½³õÊ¼»¯¡¢×´Ì¬»ú¡¢ÊÕ·¢»º³å¡¢`EXTI_Callback` È«²¿¾ÍÎ»¡£
+- `App/it/app_it.c`£º`HAL_GPIO_EXTI_Callback` ÒÑ°Ñ `LORA_DIO1_Pin` ×ª·¢¸ø `BSP_LORA_EXTI_Callback()`¡£
+- Áªµ÷½ø¶È£ºÖÕ¶Ë²à¿ÉÎÈ¶¨·¢ËÍ£¨`TX` ¼ÆÊýµÝÔö¡¢×´Ì¬ÔÚ `TX_ING` / `RX_ING` ¼äÇÐ»»£©£¬Íø¹Ø²à½ÓÊÕÉÐÔÚÅÅ²é¡£
 
-1. `driver/llcc68_hal.c` Àï `llcc68_hal_write` / `_read` / `_reset` / `_wakeup` ËÄ¸öº¯Êý**º¯ÊýÌåÎª¿Õ**£¬·µ»ØÀàÐÍÈ´ÊÇ `llcc68_hal_status_t`£¬±àÒë²úÉú 4 Ìõ `-Wreturn-type` ¾¯¸æ¡£ÔËÐÐÊ±»á·µ»Ø¼Ä´æÆ÷²ÐÖµ£¬¶ø `llcc68.c` ÀïÃ¿ÌõÃüÁî¶¼¿¿Õâ¸ö·µ»ØÖµÅÐ¶Ï³É°Ü£¬ÐÐÎª²»¿ÉÔ¤ÆÚ¡£
-2. `bsp_lora.c` Ö»ÓÐ include£¬Ã»ÓÐÈÎºÎÊµÏÖ£»`bsp_lora.h` ³ýÁË include `llcc68_hal.h` Ò²Ã»ÓÐº¯ÊýÉùÃ÷¡£
-3. `App/demo/app_demo.c` µÄ `APP_DEMO_BSP_LORA_InitDemo()` / `APP_DEMO_BSP_LORA_TxRxDemo()` ÊÇ¿Õº¯Êý¡£
+## ¶ÔÍâ½Ó¿Ú
 
-## ´ý²¹Çåµ¥
-
-| Ë³Ðò | ÄÚÈÝ |
+| ½Ó¿Ú | ×÷ÓÃ |
 |------|------|
-| 1 | ÔÚ `bsp_lora.c` Àï¶¨Òå `llcc68_hal_context_t` ÊµÀý£¬Ìî `hspi = &hspi1`¡¢NSS/RESET/BUSY/DIO1 µÄ¶Ë¿ÚÓëÒý½Å |
-| 2 | `llcc68_hal_write()`£ºµÈ BUSY ±äµÍ ¡ú NSS À­µÍ ¡ú ·¢ `command` ¡ú ·¢ `data` ¡ú NSS À­¸ß ¡ú ·µ»Ø `LLCC68_HAL_STATUS_OK` |
-| 3 | `llcc68_hal_read()`£º·¢ `command` ¡ú °´ `data_length` ¶Á»Ø£¬¶ÁÊ±Ð´ `LLCC68_NOP` Õ¼Î» |
-| 4 | `llcc68_hal_reset()`£ºRESET À­µÍ ¡ú ÑÓÊ± 1~2 ms ¡ú À­¸ß ¡ú µÈ BUSY ±äµÍ |
-| 5 | `llcc68_hal_wakeup()`£ºNSS À­µÍ±£³ÖÒ»¶ÎÊ±¼äÔÙÀ­¸ß£¬ËæºóµÈ BUSY |
-| 6 | `BSP_LORA_Init/Tx/Rx` µÈ¶ÔÍâ½Ó¿Ú£¬¹© `App/demo` µ÷ÓÃ |
-| 7 | °Ñ DIO1 µÄ EXTI »Øµ÷½Ó½ø `app_it.c`£¨ÏÖÔÚ `HAL_GPIO_EXTI_Callback` µÄ `LORA_DIO1_Pin` ·ÖÖ§ÊÇ¿ÕµÄ£© |
+| `BSP_LORA_SM(BSP_LORA_Stat_t * pStat)` | ×´Ì¬»ú½ÚÅÄ£¬±ØÐëÃ¿ÂÖµ÷ÓÃ£»`*pStat` ´ø»Ø±¾ÂÖ´¦ÀíÇ°µÄ×´Ì¬ |
+| `BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)` | Ìá½»Ò»Ö¡´ý·¢Êý¾Ý£¬`Size` Îª 1~255 |
+| `BSP_LORA_TryRx(uint8_t * pBytes, uint8_t * pSize)` | È¡×ßÒ»Ö¡ÒÑÊÕµ½µÄÊý¾Ý£»³É¹¦Ê±²Å¸üÐÂ `*pSize` |
+| `BSP_LORA_EXTI_Callback(uint16_t GPIO_Pin)` | DIO1 Íâ²¿ÖÐ¶Ï»Øµ÷£¬ÓÉ `app_it.c` ×ª·¢ |
 
-µÚ 2~5 ÏîµÄÊµÏÖÓÐ¸öÇ°Ìá£º`llcc68_hal.c` ÀïÒÑ¾­ÓÐÕâËÄ¸öº¯ÊýµÄ**¿Õ¶¨Òå**£¬ËùÒÔÒªÃ´Ö±½ÓÔÚ¸ÃÎÄ¼þÀïÌî¿Õ£¬ÒªÃ´ÏÈÉ¾µôÄÇËÄ¸ö¿Õº¯ÊýÔÙÔÚ `bsp_lora.c` ÀïÊµÏÖ ¡ª¡ª Á½´¦¶¼Ð´»á±¨ÖØ¸´·ûºÅ¡£`llcc68_hal_context_t` ÊµÀý±¾Éí·ÅÄÄ¶¼ÐÐ£¬Ö»ÒªÓëÊµÏÖÍ¬Ò»±àÒëµ¥Ôª¼´¿É¡£
+·µ»ØÖµÍ³Ò»Îª `BSP_LORA_Ret_t`£º`OK` ±íÊ¾±¾ÂÖÕý³£ÍÆ½ø£¬`NONE` ±íÊ¾ÎÞ¶¯×÷£¬ÆäÓàÖµ±íÊ¾¾ßÌåÊ§°Üµã£¨Ã¶¾ÙÃûÖ±½Ó±ê³öÊÇÄÄÌõ LLCC68 ÃüÁîÊ§°Ü£©¡£ÉÏ²ã Demo °Ñ·Ç `OK` / ·Ç `NONE` µÄÖµ¼ÇÏÂÀ´ÏÔÊ¾¼´¿É¡£
+
+## ×´Ì¬»ú
+
+| ×´Ì¬ | Öµ | ´¦Àí |
+|------|----|------|
+| `NONE` | -1 | ÀäÆô¶¯£¬Ö±½Ó½ø `INIT` |
+| `IDLE` | 0 | `IdleHandle`£¬×ªÎª `RX_START`£º½ÓÊÕ×ÔÎ¬³Ö |
+| `INIT` | 1 | `Init`£¬13 ²½ÅäÖÃ£¬½áÊø½ø `RX_START` |
+| `TX_START` | 2 | `StartTx`£¬´ý»ú ¡ú Ð´°ü²ÎÊý ¡ú Ð´»º³å ¡ú `set_tx` |
+| `TX_ING` | 3 | µÈ´ý DIO1 µÄ `TX_DONE` / `TIMEOUT` |
+| `TX_DONE` | 4 | Çå `TxSize`£¬»Ø `IDLE` |
+| `TX_TIMEOUT` | 5 | Çå `TxSize`£¬»Ø `IDLE` |
+| `RX_START` | 6 | `StartRx`£¬`set_rx_with_timeout_in_rtc_step(×î´ó²½Êý)` |
+| `RX_ING` | 7 | µÈ´ý `RX_DONE` |
+| `RX_DONE` | 8 | ¶Á»º³åÇø×´Ì¬ + ¶ÁÊý¾Ý£¬»Ø `IDLE` |
+
+ÈýÌõ¹Ø¼üÐÐÎª£º
+
+1. **ÖÐ¶ÏÓëÏàÎ»½âñî**£º`SM()` ÏÈ¿´ `ExtiFlag`£¬Îª 1 ¾ÍÖ»×ö `ExtiHandle()`£¬±¾ÂÖ²»ÔÙÍÆ½ø±ðµÄ×´Ì¬¡£ÖÐ¶ÏÀïÖ»ÖÃ±êÖ¾£¬SPI Óë×´Ì¬Ç¨ÒÆ¶¼ÔÚÖ÷Ñ­»·¡£
+2. **ÏàÎ»Ð£Ñé**£º`TX_DONE` / `TX_TIMEOUT` Ö»ÔÚ `Stat == TX_ING` Ê±ÉúÐ§£¬`RX_DONE` Ö»ÔÚ `RX_ING` Ê±ÉúÐ§¡£³Ùµ½µÄÖÐ¶Ï»òÉÏµç²ÐÁôµÄ IRQ »á±»¶ªµô£¬²»»á°Ñ×´Ì¬´øÆ«¡£
+3. **½ÓÊÕ×ÔÎ¬³Ö**£º`RX_DONE` ´¦ÀíÍê»Ø `IDLE`£¬ÏÂÒ»ÂÖ `IdleHandle` Á¢¿Ì×ª `RX_START`£¬²»ÐèÒªÉÏ²ã·´¸´µ÷ `TryRx` »òÖØÐÂ´¥·¢½ÓÊÕ¡£
+
+³ö´í×ÔÓú£ºÁ¬Ðø 3 ´Î `get_and_clear_irq_status` Ê§°Ü£¨`BSP_LORA_TRY_EXTI_HANDLE_CNT_MAX`£©£¬»áÇå±êÖ¾¡¢Çå¼ÆÊý²¢»Ø `INIT`£¬¿¿Ó²¼þ¸´Î»°Ñ SPI ´ÓÒì³£×´Ì¬ÀïÀ­»ØÀ´¡£
+
+## ³õÊ¼»¯ÐòÁÐ
+
+`Init()` µÄ 13 ²½Ë³Ðò²»ÄÜµ÷Õû£¬`set_pkt_type` Ö®Ç°µÄµ÷ÖÆ/°ü²ÎÊýÃüÁî»á±»Ð¾Æ¬¾Ü¾ø£º
+
+```text
+ 1 llcc68_reset()                       Ó²¼þ¸´Î» + µÈ BUSY
+ 2 llcc68_wakeup()                      NSS »½ÐÑÂö³å + µÈ BUSY
+ 3 llcc68_set_standby(STDBY_RC)
+ 4 llcc68_set_reg_mode(DC_DC)
+ 5 llcc68_set_pkt_type(LORA)
+ 6 llcc68_set_rf_freq(470 MHz)
+ 7 llcc68_cal_img_in_mhz(470, 510)      ¾µÏñÆµÂÊÐ£×¼
+ 8 llcc68_set_pa_cfg(&PaCfgParams)
+ 9 llcc68_set_tx_params(22 dBm, RAMP_200_US)
+10 llcc68_set_buffer_base_address(0x00, 0x00)
+11 llcc68_set_lora_mod_params(&ModParamsLora)
+12 llcc68_set_lora_pkt_params(&PktParamsLora)
+13 llcc68_set_dio_irq_params(IRQ_ALL, IRQ_ALL, IRQ_NONE, IRQ_NONE)
+```
+
+ÈÎºÎÒ»²½Ê§°Ü¶¼Ö±½Ó·µ»Ø¶ÔÓ¦µÄ `BSP_LORA_RET_ERROR_PROCESS_FUNC_*`£¬×´Ì¬Í£ÔÚÕâÒ»ÂÖ²»»áÍÆ½ø¡£
+
+## ¿Õ¿Ú²ÎÊý
+
+Á½¿é°å±ØÐëÍêÈ«Ò»ÖÂ£¬·ñÔò±íÏÖÎª¡¸·¢µÃ³öÈ¥¡¢ÊÕ²»µ½¡¹¡£
+
+| ²ÎÊý | È¡Öµ | Î»ÖÃ |
+|------|------|------|
+| Æµµã | 470 MHz£¨`470 * 100 * 10000UL` Hz£© | `FREQ_HZ` |
+| À©ÆµÒò×Ó | SF9 | `ModParamsLora.sf` |
+| ´ø¿í | 125 kHz | `ModParamsLora.bw` |
+| ±àÂëÂÊ | 4/5 | `ModParamsLora.cr` |
+| µÍËÙÂÊÓÅ»¯ | ¹Ø | `ModParamsLora.ldro` |
+| Ç°µ¼Âë | 8 ·ûºÅ | `PREAMBLE_SYMB` |
+| °üÍ· | ÏÔÊ½ | `header_type` |
+| CRC | ¿ª | `crc_is_on` |
+| IQ | ²»·´×ª | `invert_iq_is_on` |
+| ·¢Éä¹¦ÂÊ | 22 dBm | `TX_PWR_DBM` |
+| PA ÅäÖÃ | `pa_duty=0x04, hp_max=0x07, device_sel=0x00, pa_lut=0x01` | `PaCfgParams` |
+| »º³å»ùÖ· | TX / RX ¶¼ÊÇ `0x00` | `TX_BASE_ADDR` / `RX_BASE_ADDR` |
+| DIO1 ´¥·¢Ô´ | `LLCC68_IRQ_ALL` | µÚ 13 ²½ |
+| Í¬²½×Ö | Î´ÏÔÊ½ÅäÖÃ£¬ÓÃÐ¾Æ¬Ä¬ÈÏÖµ | ¡ª |
+
+·¢ËÍÊ± `StartTx()` »áÓÃ `TxSize` ÖØÉèÒ»´Î `pkt_params`£¨½ÓÊÕÊ±ÓÃµÄÊÇ 255£©£¬ÕâÊÇÏÔÊ½°üÍ·µÄ±ØÐè¶¯×÷£¬²»ÒªÉ¾¡£
 
 ## ×¢Òâ
 
-- `llcc68_hal.h` ÒÑ¾­ include ÁË `spi.h`£¬²¢ÔÚ `llcc68_hal_context_t` ÀïÖ±½Ó³ÖÓÐ `SPI_HandleTypeDef *`£¬ËùÒÔ HAL ÊµÏÖÀë²»¿ª `&hspi1`¡£
-- Ã¿´Î SPI ÊÂÎñÇ°¶¼ÒªµÈ BUSY À­µÍ£¬·ñÔòÃüÁî±»¾²Ä¬¶ªÆú£»ÕâÊÇ¡¸SPI ²¨ÐÎÕý³£µ«Ä£×éÎÞÏìÓ¦¡¹µÄµäÐÍÔ­Òò¡£
-- ¹Ù·½Çý¶¯Àï `llcc68_set_rx()` ÊÇ´ø³¬Ê±µÄµ¥´Î½ÓÊÕ£»Á¬Ðø½ÓÊÕÒªÓÃ `llcc68_set_rx_with_timeout_in_rtc_step()`¡£
-- Á½¿é²âÊÔ°å»¥Í¨ÒªÇóÆµµã¡¢À©ÆµÒò×Ó¡¢´ø¿í¡¢Í¬²½×ÖÍêÈ«Ò»ÖÂ£¬²»Ò»ÖÂÊ±±íÏÖÎª¡¸·¢µÃ³öÈ¥¡¢ÊÕ²»µ½¡¹¡£
+- **°ëË«¹¤**£ºÐ¾Æ¬Í¬Ò»Ê±¿ÌÖ»ÄÜ´¦ÓÚ STDBY / TX / RX Ö®Ò»¡£`ReadyTx()` Ö»ÊÇ°ÑÊý¾Ý·Å½ø `TxBuf` ²¢°Ñ×´Ì¬¸Ä³É `TX_START`£¬ÕæÕý·¢ÉäÔÚÏÂÒ»´Î `SM()`£»ÕýÔÚ½ÓÊÕÊ±Ìá½»»á¸²¸Ç½ÓÊÕ´°¿Ú£¬ÒµÎñÉÏÒª×Ô¼ºÅÅÊ±Ðò¡£
+- **`TxSize` ÊÇÔà±êÖ¾**£º·Ç 0 Ê± `ReadyTx()` ·µ»Ø `BUF_TX_DIRTY`¡£ËùÓÐ·¢ËÍÊ§°Ü·ÖÖ§ºÍ `TX_DONE` / `TX_TIMEOUT` ¶¼»áÇå `TxSize`£¬·ñÔòÔÙÒ²·¢²»³öÈ¥¡£
+- **½ÓÊÕ»º³åÖ»ÓÐ 255 ×Ö½Ú**£º`RxBuf` ÔÚÒ»Ö¡ÐÂÊý¾Ýµ½À´Ê±±»¸²¸Ç¡£`TryRx()` ²»È¡×ß¾Í»á¶ªÉÏÒ»Ö¡£¬Íø¹Ø Demo Ã¿ 100 ms È¡Ò»´Î¡£
+- **DIO1 ÊÇµçÆ½¾µÏñ**£ºIRQ ±êÖ¾²»Çå£¬DIO1 Ò»Ö±Îª¸ß£¬ÉÏÉýÑØ²»ÔÙ´¥·¢¡£ËùÒÔ `ExtiHandle()` µÚÒ»¼þÊÂ¾ÍÊÇ `get_and_clear_irq_status`¡£
+- **BUSY ±ØÐëÏÈµÈµÍ**£ºÃ¿´Î SPI ÊÂÎñÇ°¶¼ÒªÈ·ÈÏ BUSY ÒÑÀ­µÍ£¬·ñÔòÃüÁî±»Ð¾Æ¬¶ªÆú£¬±íÏÖÎª¡¸SPI ÓÐ²¨ÐÎ¡¢Ä£×éÎÞ·´Ó¦¡¹¡£
+- **µ÷ÊÔ½¨Òé**£º°Ñ `Stat` Óë×î½üÒ»´Î´íÎóÂë´òµ½ OLED£¬ÄÜÖ±½Ó¿´³ö¿¨ÔÚ³õÊ¼»¯¡¢·¢ËÍ»¹ÊÇ½ÓÊÕ£»`Stat` ÔÚ `TX_ING` / `RX_ING` Ö®¼äÀ´»ØÌøËµÃ÷×´Ì¬»úÔÚÅÜ£¬ÊÕ²»µ½°üÊ±ÔÙ²éÌìÏß¡¢ÆµµãÓëÍ¬²½×Ö¡£
 - ÑÓÊ±²»Ê¹ÓÃ `HAL_Delay()`£¬ÓÃ `BSP_DELAY_Us/Ms`¡£

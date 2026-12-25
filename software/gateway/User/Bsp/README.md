@@ -8,7 +8,7 @@
 |------|------|----------|------|
 | `debug/` | USART1（PA9 / PA10，115200 8N1） | `BSP_DEBUG_SM` / `TryRx` / `ReadyTx` + `__io_putchar` | 可用 |
 | `delay/` | DWT CYCCNT | `BSP_DELAY_Init` / `Us` / `Ms` / `S` / `GetUsStamp` / `GetSStamp` | 可用 |
-| `lora/` | SPI1 + NSS / BUSY / RESET / DIO1 | 尚未定义 | **未完成** |
+| `lora/` | SPI1 + NSS / BUSY / RESET / DIO1 | `BSP_LORA_SM` / `ReadyTx` / `TryRx` / `EXTI_Callback` | 可用 |
 
 各模块细节见各自目录下的 README。
 

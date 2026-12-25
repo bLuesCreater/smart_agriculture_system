@@ -13,6 +13,7 @@
 | `delay/bsp_delay.c/.h` | DWT CYCCNT 微秒延时与秒/微秒时间戳 | 已实现 |
 | `dma/bsp_dma.c/.h` | ADC1 双通道循环搬运，导出原始值指针 | 已实现 |
 | `light_sensor/bsp_light_sensor.c/.h` | 光敏电阻分压换算光照强度 | 已实现 |
+| `lora/bsp_lora.c/.h` | LLCC68 初始化、收发状态机、DIO1 中断 | 已实现，见 [lora/README.md](lora/README.md) |
 
 没有 `bsp_it.c`：HAL 回调统一实现在 [../App/it/app_it.c](../App/it/app_it.c)，再转发到本层各模块。
 
@@ -106,6 +107,19 @@ Lux   = 1.5e7 / powf(LS1, 1.54) + 0.5;
 ```
 
 系数 `1.5e7` / `1.54` 与分压电阻 `R9` 都写在函数体内，换板只改这几处常量。`PinV` 接近 3.3 V 时分母趋零，阻值会溢出，实际使用中光敏分压不会顶到电源，暂不做饱和保护。
+
+### bsp_lora —— LLCC68 收发
+
+SPI1（SCK PA5 / MISO PA6 / MOSI PA7）加 NSS PA4、BUSY PB0、RESET PB1、DIO1 PB10，引脚宏全在 `Core/Inc/main.h` 的 `LORA_*`。`driver/` 是 Semtech 官方驱动，`llcc68_hal.c` 负责 BUSY 等待与 SPI 时序，`bsp_lora.c` 负责 13 步初始化与状态机。
+
+| 接口 | 作用 |
+|------|------|
+| `BSP_LORA_SM(&Stat)` | 状态机节拍，必须每轮调用，`Stat` 带回本轮处理前的状态 |
+| `BSP_LORA_ReadyTx(buf, size)` | 提交一帧待发数据（1~255 字节），成功返回 `OK` 才会真正排队发送 |
+| `BSP_LORA_TryRx(buf, &size)` | 取走一帧已收到的数据，成功才更新 `size` |
+| `BSP_LORA_EXTI_Callback(pin)` | DIO1 上升沿回调，由 `app_it.c` 转发，只置标志 |
+
+本模块与本板其他 Bsp 不同：返回 `BSP_LORA_Ret_t` 枚举而不是 `RETURN_t` 结构体，因为收发数据通过入参缓冲带回。半双工、DIO1 电平镜像、空口参数一致性等细节见 [lora/README.md](lora/README.md)。
 
 ## 接口范式
 

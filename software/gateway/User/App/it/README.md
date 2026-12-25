@@ -6,7 +6,7 @@ HAL 弱回调的实现集中在这里，函数体只做一件事：判断是哪个外设，转给对应的 Bsp 或 
 
 | HAL 回调 | 判断条件 | 转发目标 | 状态 |
 |----------|----------|----------|------|
-| `HAL_GPIO_EXTI_Callback` | `LORA_DIO1_Pin`（PB10） | 无（函数体空） | 待实现 |
+| `HAL_GPIO_EXTI_Callback` | `LORA_DIO1_Pin`（PB10） | `BSP_LORA_EXTI_Callback` | 可用 |
 | `HAL_I2C_MasterTxCpltCallback` | `I2C1` | `COMPONENTS_OLED_MasterTxCpltCallback` | 可用 |
 | `HAL_I2C_ErrorCallback` | `I2C1` | `COMPONENTS_OLED_MasterErrorCallback` | 可用 |
 | `HAL_UART_TxCpltCallback` | `USART1` | `BSP_DEBUG_TxCpltCallback` | 可用 |
@@ -14,6 +14,12 @@ HAL 弱回调的实现集中在这里，函数体只做一件事：判断是哪个外设，转给对应的 Bsp 或 
 | 同上 | `USART2` | 无 | 预留，`main.c` 未初始化 USART2 |
 | `HAL_UART_RxCpltCallback` | — | 无 | 空实现，接收统一走 `ReceiveToIdle_IT` 的 Ex 版本 |
 | `HAL_UART_ErrorCallback` | `USART1` / `USART2` | 无 | **空实现，见下** |
+
+## 关于 DIO1 中断
+
+`BSP_LORA_EXTI_Callback()` 里只做一件事：`ExtiFlag = 1`。读 IRQ 寄存器、迁移状态都在 `BSP_LORA_SM()` 里完成，因为 SPI 事务不能在中断里阻塞等待 BUSY。
+
+DIO1 是 IRQ 标志的电平镜像：标志没清就一直保持高，上升沿不会再触发，事件就丢了。所以这里必须只置标志、尽快退出，让主循环去清 IRQ。
 
 ## 关于 Size 参数
 
