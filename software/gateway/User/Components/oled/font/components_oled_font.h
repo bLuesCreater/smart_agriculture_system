@@ -9,8 +9,8 @@
 #define __COMPONENTS_OLED_FONT_H__
 
 #define FONT_SIZE_8		  0   // 0 / 8，字体高度8
-#define FONT_SIZE_12		0   // 0 / 8，字体高度8
-#define	FONT_SIZE_16    16   // 0 / 16，字体高度16
+#define FONT_SIZE_12		12   // 0 / 8，字体高度8
+#define	FONT_SIZE_16    0   // 0 / 16，字体高度16
 #define	FONT_SIZE_24    0   // 0 / 24，字体高度24
 #define	FONT_SIZE_32    0   // 0 / 32，字体高度32
 #define	FONT_SIZE_40    0   // 0 / 40，字体高度40

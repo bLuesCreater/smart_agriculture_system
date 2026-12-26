@@ -89,13 +89,13 @@ void APP_DEMO_BSP_LORA_GatewayRxEnvironmentalDataDemo(void)
 		{
 			RxCnt ++;
 			// 4.´®¿ÚÏÔÊ¾
-			printf("RXCNT:%d\r\n", RxCnt);
-			printf("RXSZ:%d\r\n", RxSize);
-			printf("TEMP:%.2f\r\n", EnvironmentalData.HumidityTemperature.Temperature);
-			printf("HUMI:%.2f\r\n", EnvironmentalData.HumidityTemperature.Humidity);
-			printf("CO2:%d\r\n", EnvironmentalData.CO2Concentration);
-			printf("LIGHT:%d\r\n", EnvironmentalData.LightIntensity);
-			printf("SOIL:%.2f\r\n", EnvironmentalData.SoilMoisture);
+			printf("RXCNT: %d\r\n", RxCnt);
+			printf("RXSZ: %d byte\r\n", RxSize);
+			printf("TEMP: %.2f ^C\r\n", EnvironmentalData.HumidityTemperature.Temperature);
+			printf("HUMI: %.2f %\r\n", EnvironmentalData.HumidityTemperature.Humidity);
+			printf("CO2: %d ppm\r\n", EnvironmentalData.CO2Concentration);
+			printf("LIGHT: %d %\r\n", EnvironmentalData.LightIntensity);
+			printf("SOIL:%.2f %\r\n", EnvironmentalData.SoilMoisture);
 			printf("\r\n");
 		}
 

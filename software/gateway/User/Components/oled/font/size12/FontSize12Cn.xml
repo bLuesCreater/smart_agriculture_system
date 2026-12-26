@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<data type="font" name="FontSize12Cn">
+<data name="FontSize12Cn" type="font">
     <family>Unifont</family>
     <size>11</size>
     <sizeUnits>0</sizeUnits>
@@ -12,32 +12,41 @@
     <background>ffffffff</background>
     <multiplicityWidth>1</multiplicityWidth>
     <multiplicityHeight>1</multiplicityHeight>
-    <string>度光照土壤浓湿温</string>
-    <converted>/run/media/blues/0918910300BB6F5E/Project/STM32CubeIDE/yueqian/terminal-template-2612091554/User/Components/oled/font/size12/FontSize12Cn.c</converted>
+    <string>温度湿摄氏关照强浓土壤</string>
+    <converted>/mnt/ERAZER/Project/smart_agriculture_system/software/gateway/User/Components/oled/font/size12/FontSize12Cn.c</converted>
     <chars>
+        <char character="温" code="6e29">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAWElEQVQokZVSWw7AIAyCZve/MvvCMF9Tksa20iKJlCRc4HFCEgAgqeUJ762+kbVjUCA5XM5UmsLsGVuFHDJhq5CEFdH9ysLbV+fHwynqn3Iw0PtJX7z9Gi8fM0EG4GBIYAAAAABJRU5ErkJggg==</picture>
+        </char>
         <char character="度" code="5ea6">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAV0lEQVQokZ1SQQ7AMAgqS///ZXYypRS7ZBxVBKIgyREAYKTW1IFEUpBchCr4dld6kp0bUBmSJccvSxthk24Ujwxf1trQJO930EFVctLUptpxYtXQvUaHFyKBORP0lHIAAAAAAElFTkSuQmCC</picture>
         </char>
-        <char character="光" code="5149">
-            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAVElEQVQokbWSMQ4AIQgEWeL/vzxWGg+XwuKmMsjEJSiAMEgKd5VngyTnfupbAAK4pPpSxiMC6KJUgBjr4CK4wZ8j/SesObMWmz1uxmnXZruX7mt0TMweLRRIprNdAAAAAElFTkSuQmCC</picture>
+        <char character="湿" code="6e7f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAXUlEQVQokZWSQQoAMQwCk+D/v+yeLCJsSnNqxYxS2iRZDwMduns1igsXtJShDoMEkmdpS4PTRb4mZKUtYZKiap7kiZPmP7r0uXXWXZ6pGK/kmga54PR8BJLVr1/jA1PWRBgAOR9UAAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="摄" code="6444">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAYAAAC0qUeeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAW0lEQVQokY2QwQ3AMAgDbdT9V74+GkUpgbS8wAJzYABJsq2RtnFlwXbZCCgqsdPC9nRbXYFt0BVzhQK8mU+8kh7mzimbxBfnWkduyFvWevvzEQcgo3Q3zNf9iRsCcUYCnx7LZQAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="氏" code="6c0f">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAYAAAC0qUeeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAU0lEQVQoka2RMQ4AIAgDxfj/L58TBEkxDnYxVjyoGsBoZGYjHy83Xy4sNzOhEl2zRQoFuY5S98CnMVRoWdy9ZksGgu7rUaxCZW/mQtX+CH777qoNRP0sGknuYpIAAAAASUVORK5CYII=</picture>
+        </char>
+        <char character="关" code="5173">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAYAAAC0qUeeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAWUlEQVQokZWRQQ7AIAgEdw3///J6cRuqSNo5AUYYAiUJAEhihQ97bTiQBJLooPZ2DeFxHe4XObm5mnFUGgjgk7MkRKVQqR0aedFq6ajG5Q+vPDvflPz26ygTPbQ1BV652xsAAAAASUVORK5CYII=</picture>
         </char>
         <char character="照" code="7167">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAVUlEQVQoka2SQQoAMQgDN6X///L05BKlLgjrpWnAdJQK4BnUDiHpNYF0d39Vo2og+alhhFSxJF3RWqQacH2hlgdE838zdEifM/hK41xdkm/ItaZf4wCsHDUOR7K0uAAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="强" code="5f3a">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAYAAAC0qUeeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAWElEQVQokY2RQQ4AIQgDW8P/vzx70mCsGzmWsQU0gB7LkjYYkO0DBFTduENJr2tkcK/UmK62t4RKQEoANLrYG/PxNns/XZqzJ48k3pwP+K+Oa9wWXPDrj3/wZTwQkn2lWwAAAABJRU5ErkJggg==</picture>
+        </char>
+        <char character="浓" code="6d53">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAYElEQVQokY2SUQ7AIAxCZfe/M/tY6KjBbk2MiRXoM4Ik16EArL19eRPASfuaeMKXgOSToIvS+q7VRiIZ3XXmLMUgUXoDNyyGP/NXwsTge2PYnRJLY0glJmcYBTFt+hqpbsfxUfDGBe8DAAAAAElFTkSuQmCC</picture>
         </char>
         <char character="土" code="571f">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokWP8////fwYsgJGRkQGbFBM2xfgA7TWwwBiMjIwYkshiMP+woAsgKx4iniYvlLCFEDbx////QzTgSB1YAQCX0BYcfgwx0wAAAABJRU5ErkJggg==</picture>
         </char>
         <char character="壤" code="58e4">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAYklEQVQokZWQ2w7AIAhDW7P//+Wzh6kjDEzWp0rsBQwgSbY16UY1u5Rgu30DGlkQHSs+okt2rzCiOvdtBV3nin8EvxLWGXPFODPAigOOiwOPoNtjGcQv5dI7fnLb7+mrhBNuHoRJBCGl2aUAAAAASUVORK5CYII=</picture>
-        </char>
-        <char character="浓" code="6d53">
-            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAYElEQVQokY2SUQ7AIAxCZfe/M/tY6KjBbk2MiRXoM4Ik16EArL19eRPASfuaeMKXgOSToIvS+q7VRiIZ3XXmLMUgUXoDNyyGP/NXwsTge2PYnRJLY0glJmcYBTFt+hqpbsfxUfDGBe8DAAAAAElFTkSuQmCC</picture>
-        </char>
-        <char character="湿" code="6e7f">
-            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAXUlEQVQokZWSQQoAMQwCk+D/v+yeLCJsSnNqxYxS2iRZDwMduns1igsXtJShDoMEkmdpS4PTRb4mZKUtYZKiap7kiZPmP7r0uXXWXZ6pGK/kmga54PR8BJLVr1/jA1PWRBgAOR9UAAAAAElFTkSuQmCC</picture>
-        </char>
-        <char character="温" code="6e29">
-            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAWElEQVQokZVSWw7AIAyCZve/MvvCMF9Tksa20iKJlCRc4HFCEgAgqeUJ762+kbVjUCA5XM5UmsLsGVuFHDJhq5CEFdH9ysLbV+fHwynqn3Iw0PtJX7z9Gi8fM0EG4GBIYAAAAABJRU5ErkJggg==</picture>
         </char>
     </chars>
 </data>
