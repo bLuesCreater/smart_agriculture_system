@@ -94,6 +94,7 @@ void APP_DEMO_BSP_LORA_GatewayRxEnvironmentalDataDemo(void)
 			printf("TEMP:%.2f\r\n", EnvironmentalData.HumidityTemperature.Temperature);
 			printf("HUMI:%.2f\r\n", EnvironmentalData.HumidityTemperature.Humidity);
 			printf("CO2:%d\r\n", EnvironmentalData.CO2Concentration);
+			printf("LIGHT:%d\r\n", EnvironmentalData.LightIntensity);
 			printf("SOIL:%.2f\r\n", EnvironmentalData.SoilMoisture);
 			printf("\r\n");
 		}

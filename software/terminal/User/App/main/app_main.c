@@ -79,22 +79,18 @@ void APP_MAIN_Task(void)
 
 	// 获取CO2浓度
 	Jw01Co2Ret = COMPONENTS_JW01_CO2_GetCO2Concentration(&EnvironmentalData.CO2Concentration);
-	// 如果CO2浓度获取失败
-	if(Jw01Co2Ret != COMPONENTS_JW01_CO2_RET_OK)
-	{
-	}
 	// 获取DHT22温湿度
 	Dht22Ret = COMPONENTS_DHT22_GetHumidityTemperature(&EnvironmentalData.HumidityTemperature);
-	// 如果温湿度获取失败
-	if(Dht22Ret != COMPONENTS_DHT22_RET_OK)
-	{
-	}
 	// 获取LIGHT_SENSOR光照强度
 	BSP_LIGHT_SENSOR_GetLightIntensity(&EnvironmentalData.LightIntensity);
 	// 获取土壤湿度
 	COMPONENTS_SOIL_GetSoilMoisture(&EnvironmentalData.SoilMoisture);
 
-	// LoRa准备发送环境数据
-	BSP_LORA_ReadyTx((uint8_t*)&EnvironmentalData, sizeof(APP_PROTOCOL_EnvironmentalData_t));
+	// 如果温湿度和CO2浓度获取成功
+	if(Jw01Co2Ret == COMPONENTS_JW01_CO2_RET_OK && Dht22Ret == COMPONENTS_DHT22_RET_OK)
+	{
+		// LoRa准备发送环境数据
+		BSP_LORA_ReadyTx((uint8_t*)&EnvironmentalData, sizeof(APP_PROTOCOL_EnvironmentalData_t));
+	}
 }
 
