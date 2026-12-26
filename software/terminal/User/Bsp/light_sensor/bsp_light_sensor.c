@@ -24,7 +24,7 @@ R2LItem_t;
 volatile uint16_t BSP_LIGHT_SENSOR_LightIntensity = 0;
 
 // 更新LIGHT_SENSOR光照
-void BSP_LIGHT_SENSOR_GetLightIntensity(BSP_LIGHT_SENSOR_LightIntensity_t * pLightIntensity)
+void BSP_LIGHT_SENSOR_GetLightIntensity(APP_PROTOCOL_LIGHT_SENSOR_LightIntensity_t * pLightIntensity)
 {
 	// R9电阻阻值
 	float R9 = 10 * 1000;

@@ -18,7 +18,7 @@
 #define K 	-31.85
 
 // 获取OIL土壤湿度
-void COMPONENTS_SOIL_GetSoilMoisture(COMPONENTS_SOIL_SoilMoisture_t * pSoilMoisture)
+void COMPONENTS_SOIL_GetSoilMoisture(APP_PROTOCOL_SOIL_SoilMoisture_t * pSoilMoisture)
 {
 	// R16阻值
 	float R16 = 10 * 1000;

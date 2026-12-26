@@ -5,9 +5,10 @@
  *      Author: blues
  */
 
-#include <app_protocol.h>
-#include <bsp_delay.h>
-#include <components_dht22.h>
+#include "components_dht22.h"
+
+#include "bsp_delay.h"
+
 #include <string.h>
 
 
@@ -173,7 +174,7 @@ void COMPONENTS_DHT22_SM(void)
 }
 
 // 获取DHT22温湿度
-COMPONENTS_DHT22_RET_t COMPONENTS_DHT22_GetHumidityTemperature(COMPONENTS_DHT22_HumidityTemperature_t * pHumidityTemperature)
+COMPONENTS_DHT22_RET_t COMPONENTS_DHT22_GetHumidityTemperature(APP_PROTOCOL_DHT22_HumidityTemperature_t * pHumidityTemperature)
 {
 	// 不可读
 	if(Stat != STAT_READABLE) return COMPONENTS_DHT22_RET_BUSY;

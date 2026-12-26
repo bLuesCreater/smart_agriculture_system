@@ -10,6 +10,8 @@
 
 #include "main.h"
 
+#include "app_protocol.h"
+
 // 返回类型
 typedef enum
 {
@@ -19,15 +21,10 @@ typedef enum
 }
 COMPONENTS_JW01_CO2_RET_t;
 
-// CO2浓度类型
-typedef
-uint16_t
-COMPONENTS_JW01_CO2_CO2Concentration_t;
-
 void COMPONENTS_JW01_CO2_RxEventCallback(uint16_t Size);
 
 void COMPONENTS_JW01_CO2_SM(void);
 
-COMPONENTS_JW01_CO2_RET_t COMPONENTS_JW01_CO2_GetCO2Concentration(COMPONENTS_JW01_CO2_CO2Concentration_t * pCO2Concentration);
+COMPONENTS_JW01_CO2_RET_t COMPONENTS_JW01_CO2_GetCO2Concentration(APP_PROTOCOL_JW01_CO2_CO2Concentration_t * pCO2Concentration);
 
 #endif /* __COMPONENTS_JW01_CO2_H__ */

@@ -5,15 +5,15 @@
  *      Author: blues
  */
 
-#include <app_protocol.h>
-#include <bsp_delay.h>
-#include <bsp_dma.h>
-#include <components_jw01_co2.h>
-#include <string.h>
-#include <stdio.h>
+#include "components_jw01_co2.h"
+
+#include "bsp_delay.h"
+#include "bsp_dma.h"
 
 #include "usart.h"
 
+#include <string.h>
+#include <stdio.h>
 
 #define RAW_SIZE 			((uint8_t)sizeof(APP_PROTOCOL_Jw01Co2Raw_t))
 #define RX_BUF_SIZE  	(3 * RAW_SIZE)
@@ -79,7 +79,7 @@ void COMPONENTS_JW01_CO2_SM(void)
 }
 
 // 获取CO2浓度
-COMPONENTS_JW01_CO2_RET_t COMPONENTS_JW01_CO2_GetCO2Concentration(COMPONENTS_JW01_CO2_CO2Concentration_t * pCO2Concentration)
+COMPONENTS_JW01_CO2_RET_t COMPONENTS_JW01_CO2_GetCO2Concentration(APP_PROTOCOL_JW01_CO2_CO2Concentration_t * pCO2Concentration)
 {
 	// 未完成预热
 	if(COMPONENTS_JW01_CO2_Stat != STAT_BUSY)

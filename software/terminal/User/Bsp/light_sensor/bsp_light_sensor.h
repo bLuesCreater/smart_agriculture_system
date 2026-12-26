@@ -10,11 +10,8 @@
 
 #include "main.h"
 
-// 光照强度类型
-typedef
-uint16_t
-BSP_LIGHT_SENSOR_LightIntensity_t;
+#include "app_protocol.h"
 
-void BSP_LIGHT_SENSOR_GetLightIntensity(BSP_LIGHT_SENSOR_LightIntensity_t * pLightIntensity);
+void BSP_LIGHT_SENSOR_GetLightIntensity(APP_PROTOCOL_LIGHT_SENSOR_LightIntensity_t * pLightIntensity);
 
 #endif /* __BSP_LIGHT_SENSOR_H__ */

@@ -27,7 +27,7 @@ uint16_t APP_PROTOCOL_Jw01Co2Raw2CO2Concentration(APP_PROTOCOL_Jw01Co2Raw_t * pR
 // 原始数据转温湿度
 void APP_PROTOCOL_Dht22Raw2HumidityTemperature(
 	APP_PROTOCOL_Dht22Raw_t * pRaw,
-	COMPONENTS_DHT22_HumidityTemperature_t * HumidityTemperature
+	APP_PROTOCOL_DHT22_HumidityTemperature_t * HumidityTemperature
 )
 {
 	// 校验和

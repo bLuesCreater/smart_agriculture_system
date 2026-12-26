@@ -10,11 +10,8 @@
 
 #include "main.h"
 
-// SOIL土壤湿度类型
-typedef
-float
-COMPONENTS_SOIL_SoilMoisture_t;
+#include "app_protocol.h"
 
-void COMPONENTS_SOIL_GetSoilMoisture(COMPONENTS_SOIL_SoilMoisture_t * pSoilMoisture);
+void COMPONENTS_SOIL_GetSoilMoisture(APP_PROTOCOL_SOIL_SoilMoisture_t * pSoilMoisture);
 
 #endif /* __COMPONENTS_SOIL_H__ */

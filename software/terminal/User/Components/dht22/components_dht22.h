@@ -10,6 +10,8 @@
 
 #include "main.h"
 
+#include "app_protocol.h"
+
 // DHT22返回值类型
 typedef enum
 {
@@ -19,16 +21,8 @@ typedef enum
 }
 COMPONENTS_DHT22_RET_t;
 
-// DHT22温湿度类型
-typedef struct
-{
-	float Humidity;
-	float Temperature;
-}
-COMPONENTS_DHT22_HumidityTemperature_t;
-
 void COMPONENTS_DHT22_SM(void);
 
-COMPONENTS_DHT22_RET_t COMPONENTS_DHT22_GetHumidityTemperature(COMPONENTS_DHT22_HumidityTemperature_t * pHumidityTemperature);
+COMPONENTS_DHT22_RET_t COMPONENTS_DHT22_GetHumidityTemperature(APP_PROTOCOL_DHT22_HumidityTemperature_t * pHumidityTemperature);
 
 #endif /* __COMPONENTS_DHT22_H__ */
