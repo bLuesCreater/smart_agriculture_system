@@ -383,6 +383,11 @@ BSP_LORA_Ret_t BSP_LORA_SM(BSP_LORA_Stat_t * pStat)
 // LORA准备传输
 BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 {
+	// 如果LORA未初始化
+	if(Stat != BSP_LORA_STAT_IDLE && Stat != BSP_LORA_STAT_RX_ING)
+	{
+	    return BSP_LORA_RET_ERROR_PROCESS_BUSY;   // 不许越过 INIT/收发过程
+	}
 	// 如果未准备传输环境
 	if(TxSize != 0)
 	{
@@ -444,6 +449,11 @@ BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(char * pFormat, ...)
 // LORA尝试接收
 BSP_LORA_Ret_t BSP_LORA_TryRx(uint8_t * pBytes, uint8_t * pSize)
 {
+	// 如果LORA未初始化
+	if(Stat != BSP_LORA_STAT_IDLE && Stat != BSP_LORA_STAT_RX_ING)
+	{
+	    return BSP_LORA_RET_ERROR_PROCESS_BUSY;   // 不许越过 INIT/收发过程
+	}
 	// 如果未接收到数据
 	if(RxSize == 0)
 	{
