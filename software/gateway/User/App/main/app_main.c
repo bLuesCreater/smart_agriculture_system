@@ -32,15 +32,20 @@ void APP_MAIN_Init(void)
 
 void APP_MAIN_Task(void)
 {
+	/* 变量 开始 */
+	// LORA返回值
+	BSP_LORA_Ret_t LoRaRet = BSP_LORA_RET_NONE;
+	// LORA状态
+	BSP_LORA_Stat_t LoRaStat = BSP_LORA_STAT_NONE;
+	/* 变量 结束 */
+
 	/* 状态机 开始 */
 	BSP_DEBUG_SM();
+	LoRaRet = BSP_LORA_SM(&LoRaStat);
 	/* 状态机 结束 */
 
 	/* 更新器 开始 */
 	/* 更新器 结束 */
-
-	/* 变量 开始 */
-	/* 变量 结束 */
 
 	/* 业务 开始 */
 	/* 业务 结束 */
