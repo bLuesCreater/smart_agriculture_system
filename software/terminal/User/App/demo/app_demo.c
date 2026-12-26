@@ -60,10 +60,8 @@ void APP_DEMO_BSP_LORA_TerminalDemo(void)
 		if(Tick >= 200)
 		{
 			Tick = 0;
-			sprintf((char *)TxData, (const char *)"Terminal LoRa %d", TxCnt);
-			TxSize = strlen((const char *)TxData) + 1;
 			// 返回OK才说明真的排上了,上一帧没发完会返回BUF_TX_DIRTY
-			if(BSP_LORA_ReadyTx(TxData, TxSize) == BSP_LORA_RET_OK)
+			if(BSP_LORA_FormatReadyTx("Terminal LoRa %d", TxCnt) == BSP_LORA_RET_OK)
 			{
 				TxCnt ++;
 			}
@@ -72,7 +70,6 @@ void APP_DEMO_BSP_LORA_TerminalDemo(void)
 		// 4.串口显示
 		printf("STAT:%02d\r\n", (int)Stat);
 		printf("TXCT:%d\r\n", (int)TxCnt);
-		printf("TXSZ:%d\r\n", (int)TxSize);
 		printf("TXDA:%s\r\n", TxData);
 
 		BSP_DELAY_Ms(10);

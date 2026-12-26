@@ -15,6 +15,8 @@
 #include "spi.h"
 
 #include <string.h>
+#include <stdarg.h>
+#include <stdio.h>
 
 
 // 射频参数
@@ -407,6 +409,36 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 	Stat = BSP_LORA_STAT_TX_START;
 	// 返回'OK'
 	return BSP_LORA_RET_OK;
+}
+
+// LORA格式化准备传输
+BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(uint8_t * pFormat, ...)
+{
+	// 字节源
+	uint8_t Bytes[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
+	// 变参列表
+	va_list Args;
+	// 字节源大小
+	int Size;
+
+	// 如果格式串为空地址
+	if(pFormat == NULL)
+	{
+		// 返回错误
+		return BSP_LORA_RET_ERROR_PARAM_POINTER_NULL;
+	}
+	// 格式化到本地缓冲区
+	va_start(Args, pFormat);
+	Size = vsnprintf((char *)Bytes, sizeof(Bytes), (const char *)pFormat, Args);
+	va_end(Args);
+	// 格式化失败或字节源大小超过单包大小上限
+	if(Size <= 0 || Size > (int)BSP_LORA_PACKET_SIZE_MAX)
+	{
+		// 返回错误
+		return BSP_LORA_RET_ERROR_PARAM_OUT_OF_RANGE;
+	}
+	// 准备传输
+	return BSP_LORA_ReadyTx(Bytes, Size);
 }
 
 // LORA尝试接收
