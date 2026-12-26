@@ -5,6 +5,8 @@
  *      Author: blues
  */
 
+#include "app_protocol.h"
+
 #include "components_oled.h"
 
 #include "bsp_delay.h"
@@ -40,7 +42,6 @@ void APP_DEMO_BSP_DEBUG_TxRxDemo(void)
 void APP_DEMO_BSP_LORA_TerminalDemo(void)
 {
 	uint8_t TxData[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
-	uint8_t TxSize = 0;
 	uint8_t TxCnt = 0;
 	uint8_t RxData[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
 	uint8_t RxSize = 0;

@@ -25,7 +25,8 @@ void APP_MAIN_Init(void)
 	/* 启动 结束 */
 
 	/* 示例 开始 */
-	APP_DEMO_BSP_LORA_GatewayDemo();
+	APP_DEMO_BSP_LORA_GatewayRxEnvironmentalDataDemo();
+//	APP_DEMO_BSP_LORA_GatewayDemo();
 //	APP_DEMO_BSP_DEBUG_TxRxDemo();
 	/* 示例 结束 */
 }
@@ -46,6 +47,10 @@ void APP_MAIN_Task(void)
 
 	/* 更新器 开始 */
 	/* 更新器 结束 */
+
+	/* 未用变量 开始 */
+	UNUSED(LoRaRet);
+	/* 未用变量 结束 */
 
 	/* 业务 开始 */
 	/* 业务 结束 */

@@ -10,6 +10,39 @@
 
 #include <main.h>
 
+// DHT22温湿度类型
+typedef struct
+{
+	float Humidity;
+	float Temperature;
+}
+APP_PROTOCOL_DHT22_HumidityTemperature_t;
+
+// CO2浓度类型
+typedef
+uint16_t
+APP_PROTOCOL_JW01_CO2_CO2Concentration_t;
+
+// 光照强度类型
+typedef
+uint16_t
+APP_PROTOCOL_LIGHT_SENSOR_LightIntensity_t;
+
+// SOIL土壤湿度类型
+typedef
+float
+APP_PROTOCOL_SOIL_SoilMoisture_t;
+
+// 环境数据包类型
+typedef struct
+{
+	APP_PROTOCOL_DHT22_HumidityTemperature_t 		HumidityTemperature; 	///< 温湿度
+	APP_PROTOCOL_JW01_CO2_CO2Concentration_t 		CO2Concentration; 		///< CO2浓度
+	APP_PROTOCOL_LIGHT_SENSOR_LightIntensity_t 	LightIntensity; 			///< 光照强度
+	APP_PROTOCOL_SOIL_SoilMoisture_t 						SoilMoisture; 				///< 土壤湿度
+}
+APP_PROTOCOL_EnvironmentalData_t;
+
 uint8_t APP_PROTOCOL_GbkRaw2Word(const uint8_t * pRaw, uint16_t * pWord);
 
 #endif /* __APP_PROTOCOL_H__ */

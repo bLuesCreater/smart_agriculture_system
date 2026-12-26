@@ -73,7 +73,7 @@ void BSP_LORA_EXTI_Callback(uint16_t GPIO_Pin);
 
 BSP_LORA_Ret_t BSP_LORA_SM(BSP_LORA_Stat_t * pStat);
 BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size);
-BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(uint8_t * pFormat, ...);
+BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(char * pFormat, ...);
 BSP_LORA_Ret_t BSP_LORA_TryRx(uint8_t * pBytes, uint8_t * pSize);
 
 #endif /* __BSP_LORA_H__ */

@@ -412,7 +412,7 @@ BSP_LORA_Ret_t BSP_LORA_ReadyTx(uint8_t * pBytes, uint8_t Size)
 }
 
 // LORA格式化准备传输
-BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(uint8_t * pFormat, ...)
+BSP_LORA_Ret_t BSP_LORA_FormatReadyTx(char * pFormat, ...)
 {
 	// 字节源
 	uint8_t Bytes[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
