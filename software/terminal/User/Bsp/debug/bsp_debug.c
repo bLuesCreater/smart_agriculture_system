@@ -163,8 +163,6 @@ uint16_t BSP_DEBUG_TryRx(uint8_t * Bytes)
 	return Size;
 }
 
-
-
 // printf÷ÿ∂®œÚ
 int __io_putchar(int ch)
 {

@@ -12,7 +12,7 @@
     <background>ffffffff</background>
     <multiplicityWidth>1</multiplicityWidth>
     <multiplicityHeight>1</multiplicityHeight>
-    <string>STERX:0123456789</string>
+    <string>STERXD:0123456789</string>
     <converted>/mnt/ERAZER/Project/smart_agriculture_system/software/terminal/User/Components/oled/font/size16/FontSize16En.c</converted>
     <chars>
         <char character="S" code="0053">
@@ -29,6 +29,9 @@
         </char>
         <char character="X" code="0058">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAASElEQVQoka2R2woAIAhDXfT/v7yeBqtAhfJJnJx5AUlGEiMTPzYAuATVegSSGwVAaLmSMJU4xU/TX1O+5zz9O7ivU0oCnr+5AH9jIBztj3V2AAAAAElFTkSuQmCC</picture>
+        </char>
+        <char character="D" code="0044">
+            <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAQ0lEQVQokb1RQQ4AIAiC5v+/TKecLWeXjJvIFJSShAKjar4RGACQ3MhoyzKSpNfpCkk+9UOKJkGMaZFcOA5VPfTqYQJCMBkeQW09jwAAAABJRU5ErkJggg==</picture>
         </char>
         <char character=":" code="003a">
             <picture format="png">iVBORw0KGgoAAAANSUhEUgAAAAgAAAAQCAYAAAArij59AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAKElEQVQokWP8////fwY8gAmf5KBUwMjIyMDIyEiaCSzIHGxBMkIcCQBIUQomscjOKQAAAABJRU5ErkJggg==</picture>

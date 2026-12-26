@@ -172,6 +172,17 @@ static const tImage FontSize16En_0x3a = { image_data_FontSize16En_0x3a,
 #endif
 
 #if (0x0 == 0x0)
+static const uint8_t image_data_FontSize16En_0x44[FIX_ZERO_LENGTH(16)] = {
+    0x00, 0x00, 0x0f, 0xfc, 0x08, 0x04, 0x08, 0x04, 0x08, 0x04, 0x04, 0x08, 0x03, 0xf0, 0x00, 0x00
+#if 0 == 16
+    0xff
+#endif
+};
+static const tImage FontSize16En_0x44 = { image_data_FontSize16En_0x44,
+    8, 16, 8};
+#endif
+
+#if (0x0 == 0x0)
 static const uint8_t image_data_FontSize16En_0x45[FIX_ZERO_LENGTH(16)] = {
     0x00, 0x00, 0x0f, 0xfc, 0x08, 0x84, 0x08, 0x84, 0x08, 0x84, 0x08, 0x84, 0x08, 0x04, 0x00, 0x00
 #if 0 == 16
@@ -317,6 +328,14 @@ static const tChar FontSize16En_array[] = {
 #endif
 
 #if (0x0 == 0x0)
+  // character: 0x44
+  {0x44, &FontSize16En_0x44, 0, 0, 8, 16 },
+#else
+  // character: 0x44 == 0x
+  {0x44, &FontSize16En_0x, 0, 0, 8, 16 },
+#endif
+
+#if (0x0 == 0x0)
   // character: 0x45
   {0x45, &FontSize16En_0x45, 0, 0, 8, 16 },
 #else
@@ -358,6 +377,6 @@ static const tChar FontSize16En_array[] = {
 
 };
 
-const tFont FontSize16En = { 16, FontSize16En_array };
+const tFont FontSize16En = { 17, FontSize16En_array };
 
 #undef FIX_ZERO_LENGTH

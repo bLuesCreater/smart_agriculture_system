@@ -12,6 +12,7 @@
 #include "bsp_lora.h"
 
 #include <string.h>
+#include <stdio.h>
 
 // DEBUG传输接收测试
 void APP_DEMO_BSP_DEBUG_TxRxDemo(void)
@@ -37,38 +38,28 @@ void APP_DEMO_BSP_DEBUG_TxRxDemo(void)
 // LORA网关接收测试
 void APP_DEMO_BSP_LORA_GatewayDemo(void)
 {
-	// 接收缓冲区与大小
 	uint8_t RxData[BSP_LORA_PACKET_SIZE_MAX + 1] = {0};
 	uint8_t RxSize = 0;
-	// 最近一次错误码
-	uint8_t Err = 0;
-	// LORA返回值与状态
-	BSP_LORA_Ret_t Ret = BSP_LORA_RET_NONE;
+	uint8_t RxCnt = 0;
 	BSP_LORA_Stat_t Stat = BSP_LORA_STAT_NONE;
 
 	while(1)
 	{
-		// 执行LORA状态机
-		Ret = BSP_LORA_SM(&Stat);
-		// 记住最近一次错误码
-		if((Ret != BSP_LORA_RET_OK) && (Ret != BSP_LORA_RET_NONE))
+		// 1.状态机节拍:接收窗口的开启/关闭都由它推进
+		BSP_LORA_SM(&Stat);
+
+		// 2.取数据:只有真的取到才返回OK,RxSize才会变
+		if(BSP_LORA_TryRx(RxData, &RxSize) == BSP_LORA_RET_OK)
 		{
-			Err = (uint8_t)Ret;
+			RxCnt ++;
 		}
-		// 尝试接收:成功时RxSize才更新,失败保持上次值
-		BSP_LORA_TryRx(RxData, &RxSize);
 
-		// 第1行:状态机状态
-		COMPONENTS_OLED_FomatDrawSentence(0, 0, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ST:%02d", (int)Stat);
-		// 第2行:最近一次错误码
-		COMPONENTS_OLED_FomatDrawSentence(0, 16, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "ERR:%d", (int)Err);
-		// 第3行:最近一次接收长度
-		COMPONENTS_OLED_FomatDrawSentence(0, 32, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "LEN:%d", (int)RxSize);
-		// 第4行:载荷首字节
-		COMPONENTS_OLED_FomatDrawSentence(0, 48, 16, COMPONENTS_OLED_PIXEL_STAT_ON, COMPONENTS_OLED_COVER_ON, "D:%02X", RxData[0]);
+		// 4.串口显示
+		printf("STAT:%02d\r\n", (int)Stat);
+		printf("RXCT:%d\r\n", (int)RxCnt);
+		printf("RXSZ:%d\r\n", (int)RxSize);
+		printf("RXDA:%s\r\n", RxData);
 
-		COMPONENTS_OLED_Refresh();
-		// 100mS刷新一次,兼顾观察和状态机响应
-		BSP_DELAY_Ms(100);
+		BSP_DELAY_Ms(10);
 	}
 }
